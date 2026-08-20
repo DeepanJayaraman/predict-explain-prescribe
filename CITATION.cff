@@ -18,9 +18,20 @@ authors:
   - family-names: Kuruva
     given-names: Ramesh
 repository-code: "https://github.com/DeepanJayaraman/predict-explain-prescribe"
+# Concept DOI: always resolves to the latest version. The version DOI for
+# v1.0.0 is 10.5281/zenodo.22033982, and that is the one cited in the paper,
+# because a reproducibility statement should pin an immutable artifact.
+doi: "10.5281/zenodo.22033981"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.22033981"
+    description: "Concept DOI — resolves to the latest version"
+  - type: doi
+    value: "10.5281/zenodo.22033982"
+    description: "Version DOI — v1.0.0, the release cited in the paper"
 license: MIT
 version: "1.0.0"
-date-released: "2026-08-21"
+date-released: "2026-08-20"
 keywords:
   - decision support systems
   - explainable machine learning

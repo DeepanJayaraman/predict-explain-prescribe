@@ -118,7 +118,20 @@ The advantage is decomposed rather than reported as a win rate. Structured searc
 
 ## Citation
 
-Please cite the archived release rather than the repository. `CITATION.cff` carries the metadata; the DOI will be added here once the first Zenodo release is minted.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22033981.svg)](https://doi.org/10.5281/zenodo.22033981)
+
+Please cite the archived release rather than the repository:
+
+> Jayaraman, D., Ramachandran, R., & Kuruva, R. (2026). *Predict, Explain, Prescribe: replication code and data* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.22033981
+
+Two DOIs exist and they are not interchangeable:
+
+| DOI | Resolves to | Use it for |
+|---|---|---|
+| `10.5281/zenodo.22033981` | always the latest version | general citation — this is the one in `CITATION.cff` |
+| `10.5281/zenodo.22033982` | v1.0.0, immutable | pinning the exact code behind a reported result |
+
+`CITATION.cff` carries the full metadata, and GitHub's *Cite this repository* button reads it.
 
 ## License
 
