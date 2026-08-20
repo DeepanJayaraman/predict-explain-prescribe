@@ -1,0 +1,11 @@
+# Versions below are the ones the reported results were produced under
+# (Python 3.12.5). Pinned rather than bounded because the paper reports
+# seeded means and confidence intervals: a change in an estimator's
+# internals can move the third decimal place without any error.
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+scipy==1.18.0
+matplotlib==3.11.0
+joblib==1.5.3
+xgboost==3.3.0

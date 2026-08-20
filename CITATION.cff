@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it using the metadata below."
+title: "Predict, Explain, Prescribe: replication code and data"
+abstract: >-
+  Replication code and data for a decision-support artifact in which
+  explanation gates prescriptive search. A calibrated simulation supplies the
+  testbed; tree-based models estimate market acceptance, revenue and
+  satisfaction from design attributes; permutation importance and partial
+  dependence are combined into an attribution gate that constrains any design
+  variable whose attributed effect is unresolved; and a multi-objective layer
+  returns a Pareto frontier priced in months, probability points and currency.
+type: software
+authors:
+  - family-names: Jayaraman
+    given-names: Deepan
+  - family-names: Ramachandran
+    given-names: Renjith
+  - family-names: Kuruva
+    given-names: Ramesh
+repository-code: "https://github.com/DeepanJayaraman/predict-explain-prescribe"
+license: MIT
+version: "1.0.0"
+date-released: "2026-08-21"
+keywords:
+  - decision support systems
+  - explainable machine learning
+  - prescriptive analytics
+  - design science
+  - new product development
+  - reproducible research
+# After the first Zenodo release, add the DOI it mints here, e.g.
+#   doi: "10.5281/zenodo.XXXXXXX"
+# Use the CONCEPT DOI (the one that always resolves to the latest version),
+# not the version-specific DOI.

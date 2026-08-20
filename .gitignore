@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------
+# This repository holds the REPLICATION CODE AND DATA only.
+#
+# The manuscript sources are deliberately excluded. The paper is under
+# peer review, the review model is anonymised, and the drafting notes in
+# those files are internal working material. Do not remove these rules
+# to "include everything" without deciding that question first.
+# ---------------------------------------------------------------------
+manuscript/
+overleaf/
+literature/
+DSS_overleaf.zip
+CHANGES.md
+COVER_LETTER.md
+NOVELTY.md
+SUBMISSION_CHECKLIST.md
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+
+# ...but the two run logs ARE provenance and are tracked deliberately.
+!code/sweep_run.log
+!code/cost_sens.log
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.toc
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
