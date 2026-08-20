@@ -15,14 +15,24 @@ COVER_LETTER.md
 NOVELTY.md
 SUBMISSION_CHECKLIST.md
 
+# ---------------------------------------------------------------------
+# GENERATED ARTEFACTS — code only in this repository.
+#
+# Every file below is reproduced by running the scripts in code/ (fixed
+# seeds; see requirements.txt for the versions the paper's numbers were
+# produced under). They exist locally and are used by the manuscript
+# build; they are simply not tracked here.
+# ---------------------------------------------------------------------
+figures/
+code/*.csv
+code/*.png
+code/*.pdf
+code/*.log
+
 # LaTeX build artefacts
 *.aux
 *.log
 *.out
-
-# ...but the two run logs ARE provenance and are tracked deliberately.
-!code/sweep_run.log
-!code/cost_sens.log
 *.synctex.gz
 *.fls
 *.fdb_latexmk

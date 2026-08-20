@@ -1,4 +1,0 @@
-C1,n_runs,front_mean,front_ci,front_gated_mean,front_gated_ci,n_flagged_mean,n_flagged_ci,gated_pct_mean,gated_pct_ci,auc_mean,auc_ci,search_share_mean,search_share_ci,vs_heur_pp_mean,vs_heur_pp_ci,vs_heur_profit_pct_mean,vs_heur_profit_pct_ci,sel_price_mean,sel_price_ci,sel_time_mean,sel_time_ci,sel_quality_mean,sel_quality_ci,sel_p_hat_mean,sel_p_hat_ci
-300.0,20,19.9,2.9401,19.9,2.9401,0.35,0.3487,86.25,13.4078,0.7846,0.0053,0.1137,0.057,10.3453,4.4027,222.1637,55.0332,2447.0056,106.6752,2.5,0.4158,0.5225,0.0412,0.6612,0.0285
-600.0,20,19.7,2.8167,19.7,2.8167,0.35,0.3487,86.25,13.4078,0.7846,0.0053,0.1228,0.0517,8.9799,4.3957,295.0215,67.129,2509.7722,72.9653,2.4,0.3841,0.4925,0.0482,0.6476,0.0277
-900.0,20,20.75,3.2669,20.75,3.2669,0.35,0.3487,86.25,13.4078,0.7846,0.0053,0.1219,0.0471,8.2738,4.3114,456.3152,97.2777,2572.5389,21.8954,2.4,0.3841,0.4925,0.0482,0.6405,0.0256
