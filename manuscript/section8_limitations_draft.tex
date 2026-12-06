@@ -1,0 +1,142 @@
+%% =====================================================================
+%% Paper A — SECTION 8: LIMITATIONS AND CONCLUSION (draft 2, 2026-08-15)
+%% Target: Decision Support Systems (Elsevier)
+%%
+%% Consolidates limitations flagged across drafting notes in §§3-7.
+%% Every substantive weakness a reviewer could find should appear here
+%% first. The section is long for a limitations section by design: the
+%% paper's credibility rests on having conceded before being caught.
+%% =====================================================================
+
+\subsection{Limitations}\label{sec:limitations}
+
+The prescriptive results are internal to a simulation we wrote. The utility weights in (4) are
+assumptions. Three of the seven generator attributes rest on no published distribution, and so
+do the cost structure and the schedule cap. The predictive and explanatory results are
+replicated on field data (Section~\ref{sec:results-field}), but that corpus has limits of its
+own. Web Robots crawls discoverable projects rather than sampling the platform. Its success
+rate of 0.758 therefore supports no claim about the level of accuracy or of resolution on
+Kickstarter as a whole, and a high base rate also leaves a classifier less headroom to show.
+Crowdfunding is an analogue of the product-design decision, not an instance of it. The
+replicated finding transfers only so far as the two settings share the structure set out in
+Section~\ref{sec:eval-field}, not their substance. And the replication reaches two stages of
+three. No observational corpus records the configurations a founder declined \cite{song2022,
+songhori2025}, so the prescriptive stage is still evaluated in simulation alone. The generating utility is additive in its attributes. That is an assumption, not an
+observation, and it is the assumption that makes a logistic regression correctly specified.
+That model predicts better than the random forest the artifact uses, at every sample size
+(Section~\ref{sec:results-estimator}). The learner evaluated here is therefore not the best
+available predictor of its own environment, and the comparison speaks to this market rather
+than to one with real attribute interactions. It also leaves the held-out set at 150
+observations at the smallest sample, for every estimator alike, so we cannot separate how much
+of the floor on attribution resolution is that set's size and how much is the model class.
+No manager was studied. The artifact is therefore evaluated as an artifact and not as an
+intervention, and whether a priced frontier changes what a decision maker does is assumed
+rather than tested. The prescriptive stage enumerates a coarse grid, and the benchmark scores a
+configuration rather than a frontier. Part of the margin over random search is therefore grid
+resolution, and the claim that the frontier is what a manager values is argued rather than
+measured. The frontier is itself seed-dependent: no configuration is non-dominated in all 20
+seeds, so the set handed to a manager is estimated and its tail unreliable, though the
+configuration finally selected is steadier. The gate's thresholds are defensible choices rather
+than derived ones, and its \emph{response} to an unresolved attribution is worse than that.
+Section~\ref{sec:results-truth} shows the median floor to be the wrong direction for two of
+five decision variables, and gating to cost true profit wherever it binds. The rule we built
+should not be adopted as it stands, even though we still defend the principle behind it. Its
+explanation is post-hoc where interpretable-by-construction models are a live alternative
+\cite{rudin2019}, and conditional-importance methods \cite{hooker2021} would sharpen it. The
+principles come from a single artifact. Each bound against something this paper would otherwise
+have claimed, but a principle that binds in one artifact may be an artifact of that artifact.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Research on product decisions has established that the judgment applied to them is
+systematically distorted and has developed methods that forecast product outcomes with useful
+accuracy, but the prescriptive analytics that would join the two assumes a known program with
+estimated parameters rather than a learned objective. A forecast does not answer which
+configuration to build, because design attributes trade off against one another, and an
+explanation produced after a recommendation cannot establish whether the recommendation should
+have been made at all.
+
+This paper contributes three things. An architecture that joins prediction, explanation and
+prescription on a single design decision, returning a frontier priced in months, probability
+points and currency. A protocol for calibrating a simulated testbed to published evidence, so
+that performance can be credited to the artifact rather than to the sampling. And design
+principles for such artifacts, each of which bound against something this paper would otherwise
+have claimed --- one needing revision once evaluated, one only partly supported, and a fourth
+that emerged which we had not stated in advance.
+
+The principal finding is that predictive accuracy and attribution reliability converge at
+different rates, and that accuracy converges first: a model holding 95\% of its terminal
+discriminating performance at the smallest sample evaluated could support a resolved
+attribution for only one of five design variables. No amount of predictive validation
+therefore establishes that a model's explanations can be acted upon, and since a search
+inherits whatever attribution its scoring function encodes, an unvalidated attribution does
+not merely mislead the reader of a chart but propagates into what the system recommends
+building. That is the case for treating explanation as a precondition for prescription rather
+than as a record of it.
+
+%% =====================================================================
+%% DRAFTING NOTES
+%%
+%% 1. LIMITATIONS COMPRESSED TO SEVEN SENTENCES, 2026-08-16, at the
+%%    author's instruction, and Conclusion promoted to its own section.
+%%    Ten enumerated items became seven sentences (~1,000 -> ~250 words).
+%%    EVERY SUBSTANTIVE CONCESSION SURVIVES, in this order:
+%%      1  simulated environment + field-validation remedy
+%%      2  no manager studied + what that forecloses
+%%      3  unanchored cost structure + the sensitivity that partly covers it
+%%      4  coarse grid AND benchmark-scores-a-point (merged)
+%%      5  frontier is seed-dependent, with the stability qualification
+%%      6  gate thresholds AND post-hoc explanation (merged) + remedy
+%%      6  gate thresholds AND post-hoc explanation (merged) + remedy
+%%      7  principles from one artifact
+%%    SHORTENED AGAIN 2026-08-16: seven sentences -> six, 300 -> ~215
+%%    words. The cost-structure item was folded into sentence 1 with
+%%    the other unanchored inputs; everything else was tightened in
+%%    place. ALL SEVEN CONCESSIONS SURVIVE - simulated environment, no
+%%    manager, unanchored cost structure, coarse grid, point-scoring
+%%    benchmark, seed-dependent frontier, gate thresholds, post-hoc
+%%    explanation, single artifact. Do not shorten further by dropping
+%%    one; conceding before being caught is what the paper trades on,
+%%    and at this density each clause is one concession.
+%%    DROPPED: the "smaller matters" item (ordinal satisfaction, exogenous
+%%    sentiment, the choice of gate intervention). It was the only item
+%%    with no reviewer-facing consequence. If a reviewer raises any of the
+%%    three, reinstate it as an eighth sentence.
+%%
+%%    ORDERING RULE STILL APPLIES: the two objections a DSS reviewer will
+%%    actually raise — simulated only, no manager studied — are sentences
+%%    one and two. Do not reorder them behind the methodological items.
+%%    The compression is dense by design; do not expand it back into a
+%%    list without a reason, but do not delete a clause either. Conceding
+%%    before being caught is what the paper trades on.
+%%
+%% 3. "A principle that binds in one artifact may be an artifact of that
+%%    artifact" — keep. It concedes the transferability claim's limit
+%%    precisely, which is what makes the rest of the DP argument
+%%    credible.
+%%
+%% 4. §8.2 names the crowdfunding and sentiment papers as natural
+%%    field-validation sources, closing the loop with §2.3. NOTE: in the
+%%    TEM version this doubled as venue signalling — they were that
+%%    journal's own papers. At DSS it no longer does, and the sentence
+%%    now earns its place only as a concrete research direction. If it
+%%    ever needs cutting for length, it is a candidate.
+%%
+%% 5. PAPER B BOUNDARY — §8.3 paragraph 3. States propagation
+%%    (attribution reaches the recommendation) and the sample-size
+%%    decoupling. Does NOT state direction of misattribution, market
+%%    generation of correlation, or managerial belief formation. This is
+%%    the paper's LAST paragraph and therefore the most quoted; check it
+%%    against ../NOVELTY.md before every resubmission.
+%%
+%% 6. The conclusion does NOT restate results numerically. TEM
+%%    conclusions that recite figures read as abstracts repeated. The
+%%    numbers are in §5; the conclusion states what was learned.
+%%
+%% 7. RESOLVED 2026-08-15: equation numbering verified after assembly.
+%%    §3 carries (1)-(3) and §4 carries exactly one numbered equation,
+%%    so the utility equation is (4) and every cross-reference to it in
+%%    §4.2 and §8.1 is correct. Original note follows.
+%%    OLD: "(4)" references the utility equation in §4. Verify
+%%    numbering after assembly — §3 draft 2 uses (1)-(3).
+%% =====================================================================

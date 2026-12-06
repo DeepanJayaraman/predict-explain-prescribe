@@ -1,0 +1,189 @@
+%% =====================================================================
+%% Paper A — INTRODUCTION — DSS VERSION (repositioned 2026-08-15)
+%% Target: Decision Support Systems (Elsevier)
+%%
+%% REPOSITIONED FROM THE TEM DRAFT. Changes are itemised in the drafting
+%% notes at the foot of this file.
+%%
+%% CITATION CHARACTERISATIONS CLEARED 2026-08-15. No title-only citation
+%% markers remain anywhere in the manuscript. Both flagged references were
+%% checked against their abstracts; tem_fuzzy2024 has since been replaced
+%% by durbach2020 in the reference swap (CHANGES.md #17), and esangbedo2024
+%% is retained with its characterisation verified.
+%% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+Product design decisions in resource-constrained development are made under uncertainty, with
+incomplete market information and little margin for revision. Which features to include, what
+to charge, how long to spend before shipping: these choices are consequential, largely
+irreversible once committed, and typically resolved on managerial judgment. There are grounds
+for concern about that judgment. Cognitive biases have been argued to suppress serendipitous
+discovery in new product development \cite{trott2024}, and innovation managers assessing
+new-product success rates rely experimentally on stereotypical information in preference to
+factual evidence, expert managers included \cite{vazquez2024}: the judgment applied to these
+decisions is unreliable in identifiable ways that expertise does not correct. This is the classical warrant for
+decision support \cite{powersharda2007}. What this paper establishes is that the two properties a
+manager needs from such support are not acquired together. A model's forecasts become accurate well before its explanations become reliable enough to act
+on. And a search that constrains the variables whose attribution has not yet resolved
+recommends better than a search that does not, in 3 of 100 runs and worse in none --- so long
+as each constraint takes its direction from the objective being optimised rather than from the
+explanation being distrusted.
+
+Decision support for this class of problem is model-driven in the established sense: a
+representation of the decision is built, exercised and interrogated by the manager rather than
+queried for a number \cite{powersharda2007}. What has changed is the model's origin. Model-driven support once rested on representations an analyst specified. The representation is
+now increasingly estimated from outcome data: machine learning generates and evaluates product
+concepts \cite{fazeli2024}, ranks products on attributes mined from online reviews
+\cite{dahooie2024}, forecasts demand for products not yet launched \cite{vansteenbergen2020},
+and finds the relative influence of candidate drivers from tree-based models
+\cite{alnammari2023}. Yet across this body of work the deliverable
+stops at an estimate. A predicted success probability, however accurate, does not answer
+the manager's operative question, which is not \emph{how likely is this product to succeed}
+but \emph{which configuration should we build}. The two differ because design attributes
+trade off against one another: the levers that raise market acceptance --- a lower price,
+reduced feature complexity, a shorter development cycle --- are the same levers that
+constrain revenue and scope. Prediction identifies the constraint; it does not resolve it.
+
+Prescriptive analytics addresses exactly this transition, and the design case sits outside
+its established formulation. The predict-then-optimise literature couples learning to decision making where the optimisation
+problem is known and estimation supplies its uncertain parameters. Conditional distributions of
+demand or cost inform an otherwise specified program \cite{bertsimas2020, banrudin2019}, and
+training losses can be made decision-aware, so that estimation error is penalised in proportion
+to the regret it causes \cite{elmachtoub2022}. That formulation presumes a trusted objective. The design
+problem inverts the arrangement. Here the objective function \emph{is} the learned model ---
+a fitted estimate of a behavioural outcome, market acceptance, evaluated at configurations
+that were never observed --- so the search does not merely inherit parameter uncertainty but
+inherits whatever the model attributes to each design variable, correctly or otherwise. A
+search run over a distorted attribution will strip the under-credited attribute out of its
+recommendation, and no amount of accuracy on held-out data reveals that this has happened.
+Decision-aware training does not address it, because the issue is not the magnitude of
+predictive error but its allocation across the controllable variables.
+
+A second obstacle compounds the first. Even a correct prescription will not be adopted if it
+cannot be interrogated. Decision makers discount algorithmic advice after observing it err
+\cite{dietvorst2015}, even where they weight algorithmic estimates heavily in unfamiliar
+judgment tasks \cite{logg2019}, so the quality of explanation conditions whether guidance
+displaces judgment at all. Explanatory methods are correspondingly mature \cite{lundberg2017,
+rudin2019} and have entered applied decision-making research in a consistent role
+\cite{debock2024, zhan2024, kraus2019, bucker2022}, but in each case
+explanation serves \emph{oversight} --- understanding why a system produced an output, or
+whether that output warrants trust. Explanation as a \emph{precondition} for prescription,
+determining whether a recommendation should be issued at all, has not been examined. Nor have the methods that search an attribute space whose alternatives do not yet exist
+\cite{deb2001} been joined to predictive and explanatory components under a condition that says
+when joining them is safe. Multi-criteria methods are well represented in applied decision
+support, but they handle \emph{selection} from a supplied shortlist whose properties are known
+\cite{durbach2020}, and selection is not design.
+
+This paper contributes that joining. We build and evaluate a decision-support artifact in which three stages operate on a single
+design decision. Predictive models estimate market success, revenue and satisfaction from
+design attributes. Explanatory methods show which attributes drive those estimates and over
+what ranges, and decide whether the attributions are stable enough to search over. A
+multi-objective layer then searches the attribute space and returns a frontier rather than one
+recommendation. The
+manager receives a priced menu of trade-offs --- expressed in months, probability points, and
+currency --- over which stakeholder priorities can be applied deliberately, instead of
+discovered after launch. The components are deliberately conventional, and we say so plainly:
+gradient-boosted and random-forest classifiers, permutation importance, partial dependence,
+and Pareto screening are established techniques. The contribution is architectural. It
+concerns which stages are joined, in what order, and what information passes between them ---
+specifically, that the explanatory stage gates the prescriptive one rather than annotating it.
+
+Evaluating such an artifact raises a difficulty of its own. Field data on design alternatives
+that were considered but not built does not exist, which makes simulation the appropriate
+first testbed --- but only if the simulated environment resembles the one in which the
+artifact would be deployed. Synthetic design spaces are commonly sampled uniformly over a
+hypercube, which generates configurations no manager would entertain and yields performance
+estimates that are optimistic by construction. We therefore develop a calibration protocol in
+which each sampled attribute is anchored to a published empirical distribution wherever one
+exists, and flagged as a stated assumption where it does not \cite{bangor2008, tellis1987,
+griffin1997, castellion2013, hu2009} --- a transferable procedure for constructing honest
+testbeds for decision-support systems before field data exists.
+
+The results are instructive in a way we did not anticipate. Under realistic calibration, ROC-AUC rises only from 0.747 to 0.785 across a twentyfold
+increase in training data, and is exhausted by five thousand observations. Attribution
+converges far more slowly. At the smallest sample the classifier has reached 95\% of the
+discriminating performance it will ever reach, yet 3.95 of five design variables have an
+attributed effect the gate cannot resolve. That count falls to 0.05 only at ten thousand. Predictive accuracy is
+therefore not evidence of attribution reliability, and an artifact treating explanation as
+a reporting layer over a validated predictor has no mechanism for telling the difference. The
+prescriptive layer, meanwhile, contributes less than a fifth of the artifact's advantage over
+design by prevailing convention.
+
+Because that divergence is a claim about estimators rather than about the market we
+constructed, the predictive and explanatory stages are replicated on 69{,}219 real
+product-launch records, where held-out outcomes do exist even though declined alternatives do
+not. With no threshold retuned, the pattern reproduces at substantially the same sample sizes:
+from two thousand five hundred observations upward the two settings agree on the proportion of
+attributions resolved to within two and a half percentage points.
+
+Section~\ref{sec:lit} states the gaps and the four research questions that follow from them,
+Section~\ref{sec:artifact} gives the grounding and the architecture,
+Sections~\ref{sec:eval}--\ref{sec:results} describe the testbed and report results, and
+Sections~\ref{sec:principles}--\ref{sec:implications} return to the principles and to
+practice.
+
+%% =====================================================================
+%% DRAFTING NOTES — DSS VERSION
+%%
+%% CHANGES FROM THE TEM INTRODUCTION
+%%
+%% A. PARAGRAPH 1 no longer routes through "recent work in this journal".
+%%    The bias findings are retained as evidence but are now generic, and
+%%    the paragraph closes on the DECISION-SUPPORT warrant (shim2002)
+%%    rather than on an engineering-management one. This is the single
+%%    most important repositioning sentence in the paper.
+%%
+%% B. PARAGRAPH 2 REPLACED WHOLESALE. The TEM version surveyed that
+%%    journal's AI-capability literature (tem_bmi2023, tem_bda2023,
+%%    tem_cis2023, tem_ensemble2024). All four are cut. The new paragraph
+%%    establishes the paper's home literature as MODEL-DRIVEN DSS
+%%    (powersharda2007) and frames the shift from analyst-specified to
+%%    estimated models. This is where a DSS editor decides the paper
+%%    belongs to them.
+%%
+%% C. PARAGRAPH 4 IS ENTIRELY NEW AND IS THE HIGHEST-VALUE ADDITION IN
+%%    THE REPOSITIONING. The TEM claim that ML for design "stops at
+%%    prediction" is FALSE as stated at a DSS/analytics venue, where
+%%    predict-then-optimize is well known. Left unaddressed it reads as
+%%    ignorance of the adjacent field and is a probable reject.
+%%    The boundary drawn is: predict-then-optimize learns PARAMETERS of a
+%%    KNOWN program; here the OBJECTIVE ITSELF is learned, so the failure
+%%    mode is misallocated attribution rather than parameter error, and
+%%    decision-aware training does not reach it. Verify this framing
+%%    survives contact with bertsimas2020 and elmachtoub2022 once read in
+%%    full — it is argued here from their formulations, which are
+%%    standard, but READ THEM BEFORE SUBMITTING.
+%%
+%% D. The "review of this journal from 2021 to 2026 identifies no work"
+%%    claim is REMOVED. It was a TEM-specific evidentiary claim and
+%%    cannot be made about DSS without doing the equivalent review. Do
+%%    not reinstate it in any form unless that review is actually
+%%    conducted. See CHANGES.md #7.
+%%
+%% E. "engineering management" removed throughout. "Manager" retained.
+%%
+%% STANDING NOTES CARRIED OVER FROM THE TEM DRAFT
+%%
+%% 1. ~1,400 words, up from ~1,150. The predict-then-optimize paragraph
+%%    is the cost. Acceptable: DSS introductions run longer than TEM's.
+%%
+%% 2. The MARL paper (fazeli2024) is cited here only as evidence that
+%%    ML is applied to product concepts. Section 2 engages it directly.
+%%    READ IT FIRST.
+%%
+%% 3. Zero mention of the correlated-attribute / permutation-importance
+%%    finding as a substantive result. Deliberate — that belongs to
+%%    Paper B. It enters only as DP2, as a known methodological artifact.
+%%    NOTE: paragraph 4 now states that a search inherits distorted
+%%    attribution. That is the PROPAGATION claim, which Paper A may make.
+%%    It does NOT state the direction of misattribution. Boundary holds.
+%%
+%% 4. "Resource-constrained development settings" is the setting, never
+%%    the framing of the contribution.
+%%
+%% 5. The concession "deliberately conventional, and we say so plainly"
+%%    is load-bearing and is MORE defensible at a design-science venue
+%%    than it was at TEM. Do not remove it to sound stronger.
+%%
+%% 6. First person plural throughout.
+%% =====================================================================

@@ -1,0 +1,98 @@
+%% =====================================================================
+%% Paper A — ABSTRACT + KEYWORDS — DSS VERSION
+%% Repositioned 2026-08-15 from the TEM draft 2 abstract.
+%%
+%% CHANGES FROM TEM VERSION:
+%%   - "recent evidence in this journal" -> journal-neutral phrasing
+%%   - opens on the decision-support gap, not the engineering-management
+%%     bias literature
+%%   - names the predict-then-optimize boundary explicitly, because a DSS
+%%     reviewer knows that literature and will otherwise supply it
+%%   - "design principles" and "artifact" retained: these are the terms
+%%     a DSS design-science reviewer expects to see
+%%   - MANAGERIAL RELEVANCE STATEMENT REMOVED. It is a TEM requirement
+%%     with no DSS counterpart. Its content survives in Highlights
+%%     (highlights.tex) and in Section 7.
+%%
+%% Source: code/n_sweep.py -> n_sweep_results.csv
+%% =====================================================================
+
+\begin{abstract}
+Managers are increasingly offered decision support whose recommendations come from a fitted
+model rather than from a program an analyst specified. This paper asks when such a
+recommendation can be trusted. In a design decision the optimised objective is the fitted
+model itself, so the search inherits whatever that model attributes to each design variable
+--- a condition predictive validation does not establish. We build and evaluate a system in which explanation governs that passage. Where a model's
+attribution of a design variable is unresolved, the search constrains the variable rather than
+releasing it, and the surviving non-dominated set is priced in the decision's own units. The contribution is the condition, a
+calibration protocol for simulated testbeds, and four design principles. Over 20 seeds and samples from 500 to 10{,}000, accuracy and attribution reliability converge
+at different rates, and accuracy converges first. At 500 observations the classifier attains
+95\% of the ROC-AUC it reaches at 10{,}000, while the gate leaves 3.95 of five variables
+unresolved. The divergence
+replicates on 69{,}219 real product-launch records with no threshold retuned: accuracy reaches
+99\% of terminal value at 2{,}500 observations, where the gate needs ten times that sample to
+resolve every variable. Constraining such a variable by the objective rather than by the
+explanation improves the recommendation in 3 of 100 runs and worsens it in none. Predictive
+validation cannot establish that a model's explanations are actionable, and the evaluation of
+such systems must add that test.
+\end{abstract}
+
+\begin{keyword}
+Decision support systems \sep model management \sep explainable machine learning \sep
+prescriptive analytics \sep design science \sep new product development
+\end{keyword}
+
+%% =====================================================================
+%% DRAFTING NOTES
+%%
+%% 1. 196 WORDS. The fourth (emergent) principle is now named, so a
+%%    reader of the abstract alone is not surprised by DP4 in §6.4.
+%%    Previously Trimmed 2026-08-16 from 250, itself from 358, which sat above
+%%    the 96th percentile of DSS abstracts published 2024+ (median 210,
+%%    p90 278, n=48 via OpenAlex). 250 is just above the p75 of 243.
+%%    DO NOT let it grow back. What went, and why it was safe:
+%%      - the calibration-anchor list (SUS, meta-analytic r, cycle times,
+%%        failure rates) -> "anchored to published empirical
+%%        distributions". The detail belongs in §4.2 and is there.
+%%      - "on a single design decision", "for artifacts of this kind",
+%%        and similar qualifiers recoverable from the body.
+%%      - "precedes prescription and gates it" -> "gates prescription".
+%%        Same claim, four fewer words.
+%%    WHAT DID NOT GO, and must not: the predict-then-optimize boundary
+%%    (sentences 2-3) and the gate mechanism. See note 2.
+%%
+%% 2. SENTENCES 2-3 ARE LOAD-BEARING AND SURVIVED THE TRIM INTACT. A DSS or analytics
+%%    reviewer knows Bertsimas & Kallus and Elmachtoub & Grigas. If the
+%%    abstract claims that ML for design "stops at prediction"
+%%    without acknowledging prescriptive analytics, the reviewer supplies
+%%    the counterexample and the contribution looks uninformed. Drawing
+%%    the boundary first — known program with learned parameters vs.
+%%    learned objective — converts the objection into a positioning
+%%    statement. DO NOT CUT THESE TO SAVE WORDS.
+%%
+%% 3. The gating mechanism is now stated IN THE ABSTRACT ("where a fitted
+%%    model's attribution ... is constrained"). The TEM abstract left it
+%%    implicit. At DSS the artifact's mechanism is the contribution and
+%%    burying it is a mistake.
+%%
+%% 4. NO SINGLE-SEED NUMBERS. Every figure quoted is a 20-seed mean.
+%%    THE HEADLINE CHANGED AT 20 SEEDS: draft 3 claimed AUC was FLAT in
+%%    N, which three seeds could not distinguish from a real rise. It
+%%    rises 0.747 -> 0.785 with non-overlapping endpoint intervals. The
+%%    claim is now RELATIVE CONVERGENCE (95% of terminal AUC at N=500,
+%%    21% of attributions resolved). If any revision reinstates "flat",
+%%    it is a regression and it is false. See section5 drafting note 2.
+%%
+%% 5. "under a fifth" for search share is now well supported: at 20 seeds
+%%    the means run 8.8-13.9% and no confidence interval reaches 20%.
+%%    The negative value at N=2,500 was three-seed noise and is gone.
+%%
+%% 6. The concession "the components are conventional" is retained. At a
+%%    design-science venue this is not a weakness — Gregor & Hevner's
+%%    "improvement" quadrant is explicitly about new solutions built from
+%%    known parts — but it must be said plainly rather than discovered.
+%%
+%% 7. Keywords rebuilt for DSS. "Design methodology" and "simulation" out;
+%%    "design science" and "prescriptive analytics" in. These are the
+%%    terms DSS editors route on.
+%% =====================================================================

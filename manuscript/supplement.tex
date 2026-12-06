@@ -1,0 +1,278 @@
+%% Reference numbers in square brackets are the manuscript's; the
+%% supplement carries no bibliography of its own.
+%% =====================================================================
+%% SUPPLEMENTARY MATERIAL -- IEEE Transactions on Engineering Management
+%%
+%% Submitted alongside the manuscript. These four analyses were in the
+%% main text and were moved here, unchanged, to meet the 38-page limit;
+%% TEM's supplementary material does not count toward that limit. The
+%% manuscript states each finding and points here for the detail, so
+%% nothing a referee needs is missing from either document.
+%%
+%% Numbering: sections S1-S4, with tables and figures numbered S1 onward
+%% so no number collides with the manuscript's.
+%% =====================================================================
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace,booktabs,graphicx,amsmath,array}
+\graphicspath{{../}}
+\usepackage[fontsize=12pt]{fontsize}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supplementary material\\
+\large Predict, Explain, Prescribe: Explanation as a Precondition for
+Prescriptive Search in Product Design Decision Support}
+\date{}
+\begin{document}
+\maketitle
+\doublespacing
+
+\noindent These four analyses support Section~5 of the manuscript, which states each
+finding and refers here for the detail. Section, table and figure numbers carry an
+\textsf{S} prefix throughout and do not correspond to the manuscript's.
+
+\section{Frontier size and stability}\label{sup:s1}
+
+Over the feasible design space specified in Section~4 of the manuscript, non-dominated
+screening identifies between 19.7 [16.9, 22.5] and 25.9 [21.5, 30.3] ungated frontier
+configurations depending on sample size (Fig.~\ref{fig:pareto}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.54\linewidth]{figures/fig_pareto.png}
+\caption{Predicted acceptance against predicted profit over the feasible design space at
+$N = 5{,}000$, aggregated over 20 generator seeds. The grid is deterministic, so every seed
+shares the same 12{,}704 feasible configurations, plotted at their mean predicted position;
+colour counts the seeds in which a configuration is non-dominated, tallied per seed, so the
+coloured set is not the Pareto frontier of the mean surface. Random-search draws and the
+heuristic are plotted at their own per-seed coordinates.}
+\label{fig:pareto}
+\end{figure}
+
+The grid is deterministic, so all 20 seeds share the same feasible set and frontier membership
+can be counted across seeds --- and it is markedly unstable. Ninety configurations are
+non-dominated in at least one seed, none in all twenty, four in fifteen or more and sixteen in
+ten or more; the per-seed frontier holds a median of 17.5 positions, range 9 to 30. The
+frontier is a seed-dependent set rather than a fixed feature of the environment. The selection
+is considerably more stable: the scalarised rule picks only nine distinct configurations across
+the 20 seeds, and the one it picks is non-dominated in a median of 11.5 seeds, so instability
+in the tail does not propagate fully to the recommendation. This qualifies DP3 rather than
+refuting it (Section~6.3 of the manuscript).
+\section{Sensitivity to the objective weighting and to the cost structure}\label{sup:s2}
+
+DP3 presumes the selected position responds to the objective weighting.
+Fig.~\ref{fig:nsweep}(c) plots the number of distinct configurations selected across four
+weightings emphasising duration, balance, acceptance, and profit respectively: the count is
+stable at 2.40 [2.08, 2.72] to 2.65 [2.30, 3.00] of a possible four, with no systematic
+relation to sample size, so the frontier is partially but not fully expressive. Acceptance
+most reliably pulls the selection elsewhere, choosing a configuration no other weighting
+chooses in 78\% of runs, while the balanced and profit weightings coincide in 73\% ---
+a coincidence we report rather than replacing the weightings with ones that separate, and
+which Section~6.3 of the manuscript reads for DP3.
+
+The frontier is robust to the cost structure, which is a stated assumption rather than an
+estimate. Varying the quality-cost slope $C_1$ across 300, 600, and 900---a threefold range
+about the assumed value---at $N = 5{,}000$ and the same 20 seeds yields frontiers of 19.9
+[17.0, 22.8], 19.7 [16.9, 22.5], and 20.8 [17.5, 24.0] non-dominated configurations,
+intervals that overlap almost entirely; the gate is identical at every slope, necessarily so,
+since the cost structure enters only the prescriptive stage. What does respond, in the
+expected direction, is the recommendation itself: as the slope triples, the selected price
+rises from \$2{,}447 [2{,}340, 2{,}554] to \$2{,}573 [2{,}551, 2{,}594], selected quality
+falls from 0.522 [0.481, 0.564] to 0.492 [0.444, 0.541], and predicted acceptance from 0.661
+[0.633, 0.690] to 0.641 [0.615, 0.666], while the advantage over design by convention
+persists at 10.3 [5.9, 14.7] to 8.3 [4.0, 12.6] percentage points. One caution attaches to
+the highest slope: the selected price sits within ten dollars of the top of the enumerated
+price range, so the grid boundary may be binding there.
+\section{Response rules for an unresolved variable}\label{sup:s3}
+
+That locates the defect in the response and not the detection, which invites the constructive
+question. Four response rules are scored against the unconstrained search on the same fitted
+model within each run, so differences between them carry no between-run noise: the published
+rule, which restricts an unresolved variable to its median or above; two directed rules that
+take the direction from a gradient instead of assuming it, flooring where the variable's trend
+is favourable and capping where it is not, one reading the trend from the partial-dependence
+curve that DP2 already requires be inspected and one from the objective itself; and a rule
+that pins the variable at its median, the most literal reading of declining to use it
+(Table~\ref{tab:response}).
+
+\begin{table}[htbp]
+\caption{Response rules for an unresolved variable, scored against the environment. All rules
+share one fitted model per run; the paired record counts runs in which a rule attains lower or
+higher true regret than the unconstrained search over the 100 runs of the
+sweep.\label{tab:response}}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Response rule & Admissible & Mean regret & \multicolumn{1}{c}{vs.\ no gate} & No \\
+              & at $N=500$ (\%) & ($N \leq 2{,}500$) & W / L / T & rec. \\
+\midrule
+No gate                        & 100  & 0.089 & ---         & 0 \\
+Median or above (published)    & 6.4  & 0.201 & 2 / 38 / 60 & 0 \\
+Directed by partial dependence & 3.9  & 0.219 & 2 / 32 / 59 & 7 \\
+Directed by the objective      & 13.0 & \textbf{0.078} & \textbf{3 / 0 / 97} & 0 \\
+Pinned at the median           & 1.6  & 0.284 & 1 / 54 / 45 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only the objective-directed rule protects. It is the sole variant that never attains higher
+true regret than the unconstrained search in any of the 100 runs, and where the gate binds it
+attains lower regret than no gate at all (0.078 against 0.089), which is what a validity
+constraint was supposed to do and what the published rule does not; head to head against the
+published rule it wins 40, loses none and ties 60. It is also the least restrictive of the
+four, admitting 13.0\% of the feasible grid at $N = 500$ where the published rule admits
+6.4\% and pinning admits 1.6\%: the rules that restrict hardest damage the recommendation
+most, and severity is not caution. The direction the objective implies is the opposite of the
+one the artifact imposes, and it is unanimous --- at $N = 500$ quality is flagged in 19 of 20
+seeds and the objective gradient calls for a cap in all 19, development time is flagged in 11
+and calls for a cap in all 11, and the published rule floors both every time.
+
+Two of the four results are cautionary rather than constructive. Pinning an unresolved
+variable at its median is the worst rule tested, worse than no gate in 54 of 100 runs, because
+a variable removed at a distributional landmark is still fixed at a specific and generally
+wrong value. And taking the direction from partial dependence --- the move DP2's own
+operationalisation most naturally suggests --- fails: no better than the published rule, and
+returning no recommendation at all in 7 runs, because opposing caps and floors can empty the
+admissible set. The reason is instructive. For development time the partial-dependence slope
+is $-0.0456$ while the objective slope is $+0.0583$, so the two signals disagree: partial
+dependence describes the predicted outcome, whereas the objective also carries the schedule
+and profit terms that predicted acceptance does not. A gate that reads the model's explanation
+is reading the wrong surface; the quantity that must govern the constraint is the one the
+search is optimising.
+\section{Is the divergence a property of the estimator?}\label{sup:s4}
+
+Section~5.7 of the manuscript answers one half of the objection that the convergence
+finding is an artifact of how the data were made; the other half is the estimator. If the
+separation between accuracy and attribution resolution is a property of flexible
+nonparametric learners rather than of the decision problem, the central claim is about random
+forests and not about design decision support. The complaint that a data-scarce setting should
+have been given a parsimonious model is the same question, and this testbed answers it sharply,
+against our own interest. The generating utility is additive and linear under a logistic link,
+and price, duration and marketing spend enter only through affine normalisations, so an
+$L_2$-penalised logistic regression spans the generator's own function space with a matching
+link: it is \emph{correctly specified} here and the random forest is not.
+Table~\ref{tab:estimator} repeats the sweep across both and across gradient-boosted trees as a
+second flexible learner, holding the split, the permutation protocol, the 20-seed standard and
+both thresholds fixed. The random-forest column reproduces the published sweep --- mean ROC-AUC
+to four decimal places, mean gated counts exactly --- so the comparison is against the artifact
+as reported.
+
+\begin{table}[htbp]
+\caption{The convergence contrast under three estimators. Attainment is each estimator's own
+mean ROC-AUC as a percentage of the value it reaches at $N = 10{,}000$; resolution is the
+percentage of five decision variables the gate does not flag. Means over 20 seeds, identical
+splits and thresholds throughout.\label{tab:estimator}}
+\centering
+\small
+\begin{tabular}{rcccccc}
+\toprule
+ & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting}
+ & \multicolumn{2}{c}{Logistic ($L_2$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$N$ & AUC attained & Resolved & AUC attained & Resolved & AUC attained & Resolved \\
+    & (\%)         & (\%)     & (\%)         & (\%)     & (\%)         & (\%) \\
+\midrule
+500      & 95.2 & 21 & 91.2 & 17 & 97.7 & 34 \\
+1{,}000  & 96.7 & 45 & 93.1 & 49 & 97.7 & 61 \\
+2{,}500  & 98.7 & 76 & 95.9 & 75 & 99.1 & 87 \\
+5{,}000  & 99.9 & 93 & 98.8 & 88 & 99.5 & 97 \\
+10{,}000 & 100  & 99 & 100  & 100 & 100  & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The parsimonious model is the better predictor, by a margin that is not in doubt. On the same
+fitted split, logistic regression exceeds the forest in 18 of 20 seeds at $N = 500$ and in all
+20 at every larger sample, by 0.014 to 0.037 of ROC-AUC, with terminal intervals that do not
+overlap ([0.799, 0.806] against [0.781, 0.789]); gradient boosting is the weakest of the three
+everywhere. We concede the point rather than explain it away: in a market this additive the
+forest buys flexibility it has no use for and pays estimation variance for it.
+
+The divergence nevertheless survives correct specification. At $N = 500$ the correctly
+specified model has attained 97.7\% of the performance it will ever reach while the gate
+declines to resolve 3.30 of five variables, a separation of 63.7 points against the forest's
+74.2. Correct specification narrows the gap by a seventh at $N = 500$, three tenths at
+$N = 1{,}000$ and about half at $N = 2{,}500$, and closes it one grid step earlier: it neither
+produces the gap nor removes it. Gradient boosting's separation at $N = 500$ is 74.2 points,
+equal to the forest's to one decimal, which disposes of the reading that the finding is a
+tuning artifact of one learner.
+
+What carries most weight is not the size of the gap but the order in which variables resolve,
+which is identical under all three estimators: price and development time first, quality next,
+usability and marketing spend last. The correctly specified model moves each threshold one grid
+step earlier --- quality from $N = 5{,}000$ to $2{,}500$, usability and marketing spend from
+$10{,}000$ to $5{,}000$ --- without exchanging any two positions. Which attributes a gate can
+resolve, and in what order, is fixed by each attributed effect's size relative to its estimation
+noise under the environment's correlation structure; an estimator can advance that schedule and
+cannot rewrite it.
+
+Two qualifications bound the result. The gate's second condition is inert here for all three
+estimators --- no logistic or boosted variable-run of 500 falls below $\mathrm{PD}_{\min}$ and
+exactly one forest run does, and partial-dependence ranges are \emph{wider} under both
+alternatives (0.369 against 0.255 for price at $N = 500$) --- so the whole improvement under
+correct specification comes from importance intervals tightening. That bounds the field finding
+of Section~5.7 of the manuscript rather than contradicting it: a condition redundant where
+every variable matters is decisive in a corpus containing one that does not. And the gate reads
+importance on the held-out 30\%, 150 observations at $N = 500$ for every estimator alike, so
+part of the floor at the smallest samples is the size of that evaluation set rather than the
+model class, which this design does not separate. Nor can it settle the question in general:
+logistic regression is correctly specified here \emph{because} the utility is additive, the
+assumption Section~6.6 of the manuscript concedes.
+
+
+\section{Figures and tables moved from the manuscript}\label{sup:s5}
+
+Figure~\ref{fig:nsweep} plots three quantities the manuscript reports in its
+Table~2 and in Supplement~S2. Table~\ref{tab:ranges} gives every generator
+attribute's distribution, range and calibration basis; the manuscript's Section~4.1 names
+the four anchored attributes and the three modelling assumptions in the text.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig_n_sweep.png}
+\caption{What resolves with sample size, and what does not. (a) Decision variables the DP2
+gate declines to resolve. (b) Share of the artifact's advantage over design by convention
+attributable to structured search; the dashed line marks 20\%. (c) Gated frontier size and
+the number of distinct configurations selected across four objective weightings. Means over
+20 seeds; bands are 95\% confidence intervals; log scale on $N$.}
+\label{fig:nsweep}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Attribute distributions and calibration basis.\label{tab:ranges}}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.27\linewidth} l >{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+Attribute & Distribution & Range & Calibration basis \\
+\midrule
+Feature complexity & Categorical $(0.35, 0.40, 0.25)$ & Low/Med/High & Modelling assumption \\
+Quality & $0.30 + 0.70\,\mathrm{Beta}(2.5, 2.0)$ & $[0.30, 1.00]$ & Market-screened; skewed to adequate \\
+Price (USD) & Quality-weighted, realised $r \approx 0.22$ & $[700, 2583]$ & Meta-analytic $r \approx 0.27$ [22] \\
+Development time (mo.) & Uniform integer & $[2, 9]$ & Cycle times [23] \\
+Usability & $\mathcal{N}(0.68, 0.15)$, clipped & $[0.35, 0.95]$ & SUS norms [21] \\
+Marketing spend (k USD) & Uniform & $[50, 249]$ & \textbf{Modelling assumption} \\
+Sentiment & $-0.7 + 1.4\,\mathrm{Beta}(6, 4)$ & $[-0.7, 0.7]$ & Mass toward the favourable end [25] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Generator and estimator detail}\label{sup:s6}
+
+Revenue is price multiplied by demand, with demand proportional to acceptance probability,
+increasing in marketing spend and perturbed by lognormal noise. Satisfaction is generated
+from quality, usability and sentiment plus idiosyncratic normal noise, with the intercept set
+so that ratings concentrate toward the upper end of the scale about a mean near 4.15,
+reproducing the J-shaped distribution observed on real review platforms.
+
+Acceptance is modelled with a random-forest classifier (300 trees, maximum depth 6) and a
+gradient-boosted classifier (300 trees, depth 4, learning rate 0.08). Revenue is modelled by
+random-forest regression (300 trees, depth 8) on the log-transformed target, assessed by
+$R^2$ and mean absolute error on the original scale, and satisfaction likewise with
+predictions clipped to the valid range.
+
+\end{document}

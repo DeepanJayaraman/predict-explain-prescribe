@@ -1,0 +1,495 @@
+%% =====================================================================
+%% Paper A — ASSEMBLED MANUSCRIPT — DSS VERSION
+%% Target: Decision Support Systems (Elsevier)
+%% Repositioned from the IEEE TEM version 2026-08-15
+%%
+%% FORMAT: SET BY THE JOURNAL, NOT BY US. The DSS Guide for Authors
+%% (retrieved 2026-08-16) states: "Submitted papers... must not be more
+%% than 34 pages, double spaced throughout and using at least 11.5 point
+%% font size. The 34 pages must include all materials - Abstract, text,
+%% figures/tables, references, and appendices. Page margins should be set
+%% as 1 inch on all sides."
+%%
+%% RETARGETED TO IEEE TEM 2026-11-29. The TEM Guidelines for Authors
+%% require "double-spaced, 12-point font written in one single column
+%% format", so the class is now [review,12pt] with fontsize=12pt.
+%% [review] supplies the single column, the double spacing and line
+%% numbers. The DSS note below is kept for the record only; its 11.5pt
+%% minimum no longer applies and must not be reinstated.
+%% [review,11pt] + fontsize=11.5pt gives the guide's stated MINIMUM font
+%% size; geometry gives the 1-inch margins; [review] gives genuine double
+%% spacing and line numbers. 11.5pt is what a plurality of DSS authors use
+%% (five of ten accepted manuscripts sampled are set at exactly 11.5pt),
+%% and it is the smallest the guide permits, so this is the most compact
+%% COMPLIANT layout available. Do not go to 11pt - that breaches the
+%% stated minimum - and do not switch to [preprint] to shrink the count,
+%% which would only hide the overage.
+%%
+%% This build: 33 pages against a 34-page limit, of which the 41-entry
+%% bibliography accounts for 4.
+%%
+%% REDUCTION PASS 2026-08-20: 40 -> 33 pages. Prose cut ~14% throughout
+%% (Sections 2, 3, 4 and 6 hardest); no finding, table, figure, equation
+%% or confidence interval was removed, and the self-critical material
+%% (DP1's revision, DP3's partial support, DP4, limitations) is intact.
+%% Structural changes, all reversible from manuscript/_pre_reduction_backup/:
+%%   - old S2.1 "Decision making in NPD" folded into S2.2 (it restated
+%%     Introduction para 1).
+%%   - old S6.5 "What the principles cost" folded into the S6 preamble.
+%%   - fig1 -> 0.86\textwidth, fig_pareto -> 0.62\linewidth,
+%%     fig_n_sweep -> 0.92\textwidth; two captions shortened.
+%%   - FOUR REFERENCES DROPPED, each carrying no argument and each with a
+%%     co-citation covering the same claim: jordan2015 and leeshin2020
+%%     ("ML is accessible to management"), cooper2019 (NPD success
+%%     drivers, one clause), esangbedo2024 (MCDM selection - durbach2020
+%%     now carries that contrast alone). 45 -> 41.
+%% Font size, line spacing and margins are UNCHANGED: the reduction is
+%% editorial, not typographic. Do not reach for [preprint] or 11pt.
+%% See SUBMISSION_CHECKLIST.md item A0.
+%%
+%% ANONYMISATION — SETTLED 2026-08-21. DSS IS DOUBLE ANONYMIZED.
+%%
+%% An earlier note here said DSS was single-anonymised by default and that
+%% the author block was "probably NOT required to be stripped". THAT WAS
+%% WRONG and it contradicted the note at the author block below. Rechecked
+%% against the DSS Guide for Authors and Elsevier's double-anonymized
+%% requirements page: reviewers AND authors are anonymous.
+%%
+%% Consequences, all already applied:
+%%   - author block below STAYS COMMENTED; identity lives only in the
+%%     separate title page (manuscript/title_page.tex), editor-only.
+%%   - no acknowledgements and no funding statement anywhere. Verified.
+%%   - DATA AVAILABILITY IS ANONYMISED. The GitHub URL names the author and
+%%     the Zenodo record lists all three authors, so neither can appear in
+%%     the review copy. The real statement is preserved, commented, beside
+%%     it — restore it on acceptance.
+%%   - no self-citations to anonymise: none of the 41 references is ours.
+%% See CHANGES.md #12.
+%%
+%% Compile: pdflatex main -> pdflatex main   (thebibliography, no bibtex)
+%% =====================================================================
+
+\documentclass[review,12pt]{elsarticle}
+
+\usepackage[fontsize=12pt]{fontsize}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+%% setspace is loaded ONLY to single-space the reference list; the body
+%% keeps the double spacing [review] supplies.
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../}}
+
+\journal{IEEE Transactions on Engineering Management}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Predict, Explain, Prescribe: Gating Design Search on Attribution Reliability}
+
+%% --- AUTHOR BLOCK: NOT IN THIS FILE. --------------------------------
+%% Review at both DSS and IEEE TEM is double anonymised, so the author
+%% block must not appear in the manuscript. It is also kept out of this
+%% file because the repository is public and a LaTeX comment is as
+%% readable as body text once pushed: the elsarticle \author,
+%% \ead and \affiliation lines, ready to paste in on acceptance, are at
+%% the foot of manuscript/title_page.tex, which is not tracked.
+%% ---------------------------------------------------------------------
+
+\input{abstract_draft}
+
+\end{frontmatter}
+
+%% MANAGERIAL RELEVANCE STATEMENT - required by the IEEE TEM Guidelines
+%% for Authors (150-200 words, on the first page). Sits between the
+%% abstract/keywords and Section 1.
+\input{managerial_relevance}
+
+\input{introduction_draft}
+\input{section2_literature_draft}
+\input{section3_artifact_draft}
+\input{section4_evaluation_draft}
+\input{section5_results_draft}
+%% Sections 6-8 of the standalone version are merged here into a single
+%% Discussion: principles revisited, implications for practice, limitations.
+%% Conclusion remains its own section. Seven sections in total.
+\input{section6_principles_draft}
+\input{section7_implications_draft}
+\input{section8_limitations_draft}
+
+%% FUNDING. Elsevier's own recommended wording for the nil case, used
+%% verbatim so it is recognised as a declaration rather than read as an
+%% omission. SAFE UNDER DOUBLE ANONYMIZATION: the rule is to remove
+%% funding SOURCES, which can identify an author through their grant or
+%% institution. Declaring that there were none names nobody.
+%% DECLARATIONS - CONSOLIDATED 2026-11-29 for the IEEE TEM page limit.
+%% Four Elsevier-style \section* blocks became one. NOTHING WAS DROPPED:
+%% the nil-funding declaration, the competing-interest declaration, the
+%% anonymised data-availability statement and the generative-AI
+%% disclosure are all still here, each in one sentence. TEM asks for
+%% financial support as a footnote and takes conflicts through the
+%% submission system, so the separate headings earn nothing.
+%%
+%% STILL ANONYMISED. The archive DOI (10.5281/zenodo.22033982, the
+%% v1.0.0 VERSION DOI, which pins the exact code behind every number in
+%% Section 5) and the GitHub URL both identify the authors and must stay
+%% out of the review copy. Camera-ready wording, to swap in on
+%% acceptance, follows commented below. NOTE: the archive is code-only -
+%% the v1.0.0 tag was cut from the code-only commit - so the statement
+%% says "regenerates" and not "contains", which is true as written.
+%% A NEW ZENODO VERSION IS NEEDED before submission: v1.0.0 predates
+%% ks_field_replication.py, ground_truth_check.py, gate_variants.py and
+%% estimator_comparison.py, so as it stands the statement below is NOT
+%% true of Sections 5.6 to 5.9.
+\section*{Declarations}
+
+This research received no specific grant from funding agencies in the public, commercial,
+or not-for-profit sectors, and the authors declare no competing financial interests or
+personal relationships that could have appeared to influence this work. The complete
+simulation, sweep, and analysis code is archived in a public repository under a permanent
+DOI and has been supplied to the editor with this submission; the citation is withheld here
+because it identifies the authors and will be restored on acceptance. Generator seeds are
+fixed and stated in the text and dependency versions are pinned, so the archived code
+regenerates the simulated datasets and every quantity reported in
+Section~\ref{sec:results}, including each confidence interval. Generative AI tools were
+used for language refinement and code drafting, and not for data generation, analysis, or
+interpretation; the authors reviewed all content and take full responsibility for it.
+
+%% ---- CAMERA-READY replacement for the archive sentence, on acceptance:
+%% The complete simulation, sweep, and analysis code is archived at Zenodo
+%% (\url{https://doi.org/10.5281/zenodo.22033982}, v1.0.0) and is developed at
+%% \url{https://github.com/DeepanJayaraman/predict-explain-prescribe}.
+%% =====================================================================
+%% BIBLIOGRAPHY — DSS VERSION
+%%
+%% CHANGES FROM THE TEM BIBLIOGRAPHY:
+%%   - REMOVED all eight entries whose author lists were unverified, plus
+%%     tem_stagegate2023. They existed to satisfy TEM's cite-this-journal
+%%     expectation and carry no argument here. This retires the
+%%     fabrication risk rather than resolving it.
+%%   - REPLACED five further IEEE TEM entries with Decision Support
+%%     Systems papers filling the same argumentative role (2026-08-15):
+%%       tem_sentiment2023   -> goldberg2022
+%%       tem_kickstarter2025 -> xu2021
+%%       tem_reliability2025 -> kraus2019 (+ chen2022)
+%%       tem_roboadvice2023  -> mahmud2025
+%%       tem_fuzzy2024       -> durbach2020
+%%     Six IEEE TEM entries remain, each carrying an argument no DSS
+%%     paper covers: the closest published work (fazeli2024), the NPD
+%%     judgment evidence (trott2024, vazquez2024), the
+%%     counterfactual-XAI case engaged in detail in §2.5 (zhan2024),
+%%     tree models with importance analysis (alnammari2023), and the
+%%     subcontractor-selection contrast (esangbedo2024).
+%%   - ADDED the DSS / design-science / prescriptive-analytics spine,
+%%     plus vansteenbergen2020. REBALANCED 2026-11-29: the DSS share
+%%     went 16 -> 7 and IEEE TEM 5 -> 13; see the rebalancing note below.
+%%
+%% FULL VERIFICATION PASS 2026-08-15: all 45 entries checked against
+%% Crossref, cross-read against DBLP, AIS eLibrary, IEEE Xplore and the
+%% publishers where sources disagreed. Findings and fixes:
+%%
+%%   REMOVED ghosh2022 — 'Explainable AI in product design: A systematic
+%%     review', J. Intell. Manuf. 33(4):987-1002. THIS WORK DOES NOT
+%%     EXIST. Absent from Crossref by title, by journal+author, and by
+%%     volume; zero hits in DBLP; no page range in JIM vol. 33 matches.
+%%     It was inherited from the earliest draft of this paper. The two
+%%     claims it supported are carried by rai2020 and rudin2019.
+%%     DO NOT REINSTATE IT.
+%%   hu2009 — author order corrected. The 2009 CACM paper is Hu, ZHANG,
+%%     Pavlou. The Hu/Pavlou/Zhang order belongs to a different, later
+%%     paper by the same three authors.
+%%   gregorjones2007 — order switched to JONES first. Crossref, the AIS
+%%     eLibrary landing page and its own Recommended Citation all give
+%%     Jones first. The accepted manuscript in the ANU repository shows
+%%     Gregor first, which is why this was previously reversed; the
+%%     publisher's version of record wins. The literature overwhelmingly
+%%     cites it as 'Gregor & Jones', so expect this to look wrong to a
+%%     reader who has not checked the DOI. It is not.
+%%   Six IEEE TEM entries — bare early-access DOIs replaced with the
+%%     version of record. Two carried the WRONG YEAR as a result:
+%%     alnammari2023 is 2023 (vol. 70(8)) and esangbedo2024 is 2024
+%%     (vol. 71), not 2022. The keys keep their old years; do not read
+%%     a citation year off a bibitem key.
+%%   durbach2020 — diacritic added to the initial of Ozgur Simsek.
+%%
+%% Verified-correct despite looking wrong at a glance: rai2020 (2020 is
+%% the print date; Crossref 'issued' shows 2019 online-first) and
+%% castellion2013 (print 2013; online-first 2012). Do not 'fix' these.
+%% See CHANGES.md #18.
+%% =====================================================================
+
+\begingroup
+\singlespacing
+\small
+\begin{thebibliography}{99}
+%% PRUNED AGAIN 2026-12-06, 56 -> 44 entries, for the 38-page limit.
+%%   shim2002: co-cited with marchsmith1995 and powersharda2007
+%%   simon1996: foundation carried by hevner2004 and marchsmith1995
+%%   peffers2007: one of six methodology references in one list
+%%   baskerville2018: one of six methodology references in one list
+%%   strong2023: co-cited with brendel2023
+%%   ponta2022: co-cited with alnammari2023
+%%   brem2023: framing sentence only
+%%   sundaramoorthi2024: third of three examples; two remain
+%%   goswami2017: co-cited with ma2022
+%%   kimchoi2026: co-cited with deb2001
+%%   hung2026: co-cited with notz2024 and zhao2025
+%%   jenkin2024: co-cited with dietvorst2015 and logg2019
+%% Each was co-cited or purely framing at every one of its sites, so no
+%% claim lost its support; but this DOES cost the one-per-journal coverage
+%% in operational research (Annals of OR, IJPR, INFORMS J. Data Sci. and
+%% Comput. Oper. Res. are no longer represented) that was set
+%% deliberately, and it should be restored first if pages are recovered.
+%% ---------------------------------------------------------------------
+%% PRUNED 2026-11-29 for the IEEE TEM page limit: arnott2012,
+%% vombrocke2020, rai2020 and baucum2026 removed, 60 entries -> 56. Each
+%% was co-cited in every one of its locations with a reference that
+%% carries the same claim, so no sentence lost its support. THE IEEE TEM
+%% ENTRIES AND THE ONE-PER-JOURNAL OPERATIONAL-RESEARCH COVERAGE WERE
+%% LEFT ALONE ON PURPOSE. Reaching 45 entries would mean deleting
+%% journals from that coverage, which was set deliberately; that is an
+%% authors' decision, not a tidying job.
+%% ---------------------------------------------------------------------
+%% ORDER IS MANDATED, NOT CHOSEN. The IEEE TEM Guidelines for Authors
+%% require that "the bibliography should be by the order of the
+%% referenced papers", so the entries below run in order of FIRST
+%% CITATION in the assembled document, computed from the \input
+%% sequence in this file. DO NOT re-sort them thematically or
+%% alphabetically, and DO NOT hand-insert a new entry in the middle:
+%% add the \cite first, then regenerate the order.
+%%
+%% The thematic groupings this list used to carry (decision support and
+%% design science / prescriptive analytics and predict-then-optimize /
+%% interpretability and attribution / behavioural response to algorithmic
+%% advice / new product development / application-domain evidence) are
+%% recorded in literature/REFERENCE-LIST.md, which groups the same 60
+%% entries by venue and by theme.
+%%
+%% Every entry was verified against Crossref by DOI: title, author given
+%% names, journal, volume, issue, pages and year each read off the record
+%% rather than from a search snippet.
+%% ---------------------------------------------------------------------
+\bibitem{trott2024}
+P.~Trott, P.~Ellwood, and D.~Baxter, ``How cognitive bias prevents serendipity in new
+product development (and what to do about it),'' \emph{IEEE Trans. Eng. Manag.}, vol.~71,
+pp.~11269--11281, 2024.
+
+\bibitem{vazquez2024}
+C.~Vazquez-Hernandez, M.~Garbuio, and B.~Szkudlarek, ``How do stereotypical representations
+affect judgments of new product success? An empirical investigation,''
+\emph{IEEE Trans. Eng. Manag.}, vol.~71, pp.~8503--8516, 2024.
+
+\bibitem{powersharda2007}
+D.~J. Power and R.~Sharda, ``Model-driven decision support systems: Concepts and research
+directions,'' \emph{Decis. Support Syst.}, vol.~43, no.~3, pp.~1044--1061, 2007.
+
+\bibitem{fazeli2024}
+H.~R. Fazeli and Q.~Peng, ``Product concept development and evaluation using multiagent
+reinforcement learning,'' \emph{IEEE Trans. Eng. Manag.}, vol.~71, pp.~8701--8716, 2024.
+
+\bibitem{dahooie2024}
+J.~H. Dahooie, R.~Raafat, A.~R. Qorbani, and T.~Daim, ``Data-driven decision-making to rank
+products according to online reviews and the interdependencies among product features,''
+\emph{IEEE Trans. Eng. Manag.}, vol.~71, pp.~9150--9170, 2024.
+
+\bibitem{vansteenbergen2020}
+R.~M. van Steenbergen and M.~R.~K. Mes, ``Forecasting demand profiles of new products,''
+\emph{Decis. Support Syst.}, vol.~139, art.~113401, 2020.
+
+\bibitem{alnammari2023}
+R.~Al-Nammari, M.~C.~E. Simsekler, A.~F. Gabor, and A.~Qazi, ``Exploring drivers of staff
+engagement in healthcare organizations using tree-based machine learning algorithms,''
+\emph{IEEE Trans. Eng. Manag.}, vol.~70, no.~8, pp.~2988--2997, 2023.
+
+\bibitem{bertsimas2020}
+D.~Bertsimas and N.~Kallus, ``From predictive to prescriptive analytics,'' \emph{Manag.
+Sci.}, vol.~66, no.~3, pp.~1025--1044, 2020.
+
+\bibitem{banrudin2019}
+G.-Y. Ban and C.~Rudin, ``The big data newsvendor: Practical insights from machine
+learning,'' \emph{Oper. Res.}, vol.~67, no.~1, pp.~90--108, 2019.
+
+\bibitem{elmachtoub2022}
+A.~N. Elmachtoub and P.~Grigas, ``Smart `predict, then optimize','' \emph{Manag. Sci.},
+vol.~68, no.~1, pp.~9--26, 2022.
+
+\bibitem{dietvorst2015}
+B.~J. Dietvorst, J.~P. Simmons, and C.~Massey, ``Algorithm aversion: People erroneously
+avoid algorithms after seeing them err,'' \emph{J. Exp. Psychol. Gen.}, vol.~144, no.~1,
+pp.~114--126, 2015.
+
+\bibitem{logg2019}
+J.~M. Logg, J.~A. Minson, and D.~A. Moore, ``Algorithm appreciation: People prefer
+algorithmic to human judgment,'' \emph{Organ. Behav. Human Decis. Process.}, vol.~151,
+pp.~90--103, 2019.
+
+\bibitem{lundberg2017}
+S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,''
+in \emph{Advances in Neural Information Processing Systems}, vol.~30, 2017,
+pp.~4765--4774.
+
+\bibitem{rudin2019}
+C.~Rudin, ``Stop explaining black box machine learning models for high stakes decisions
+and use interpretable models instead,'' \emph{Nature Mach. Intell.}, vol.~1, no.~5,
+pp.~206--215, 2019.
+
+\bibitem{debock2024}
+K.~W. De~Bock, K.~Coussement, and A.~De~Caigny, ``Explainable analytics for operational
+research,'' \emph{Eur. J. Oper. Res.}, vol.~317, no.~2, pp.~243--248, 2024.
+
+\bibitem{zhan2024}
+J.~Zhan, W.~Fang, P.~E.~D. Love, and H.~Luo, ``Explainable artificial intelligence:
+Counterfactual explanations for risk-based decision-making in construction,''
+\emph{IEEE Trans. Eng. Manag.}, vol.~71, pp.~10667--10685, 2024.
+
+\bibitem{kraus2019}
+M.~Kraus and S.~Feuerriegel, ``Forecasting remaining useful life: Interpretable deep
+learning approach via variational Bayesian inferences,'' \emph{Decis. Support Syst.},
+vol.~125, art.~113100, 2019.
+
+\bibitem{bucker2022}
+M.~B\"ucker, G.~Szepannek, A.~Gosiewska, and P.~Biecek, ``Transparency, auditability, and
+explainability of machine learning models in credit scoring,'' \emph{J. Oper. Res. Soc.},
+vol.~73, no.~1, pp.~70--90, 2022.
+
+%% ---- new product development: drivers, judgment, calibration --------
+
+\bibitem{deb2001}
+K.~Deb, \emph{Multi-Objective Optimization Using Evolutionary Algorithms}. Wiley, 2001.
+
+\bibitem{durbach2020}
+I.~N. Durbach, S.~Algorta, D.~K. Kantu, K.~V. Katsikopoulos, and \"O.~\c{S}im\c{s}ek, ``Fast
+and frugal heuristics for portfolio decisions with positive project interactions,''
+\emph{Decis. Support Syst.}, vol.~138, art.~113399, 2020.
+
+\bibitem{bangor2008}
+A.~Bangor, P.~T. Kortum, and J.~T. Miller, ``An empirical evaluation of the System
+Usability Scale,'' \emph{Int. J. Human--Comput. Interaction}, vol.~24, no.~6,
+pp.~574--594, 2008.
+
+\bibitem{tellis1987}
+G.~J. Tellis and B.~Wernerfelt, ``Competitive price and quality under asymmetric
+information,'' \emph{Marketing Sci.}, vol.~6, no.~3, pp.~240--253, 1987.
+
+\bibitem{griffin1997}
+A.~Griffin, ``The effect of project and process characteristics on product development
+cycle time,'' \emph{J. Marketing Res.}, vol.~34, no.~1, pp.~24--35, 1997.
+
+\bibitem{castellion2013}
+G.~Castellion and S.~K. Markham, ``Perspective: New product failure rates: Influence of
+argumentum ad populum and self-interest,'' \emph{J. Prod. Innov. Manag.}, vol.~30, no.~5,
+pp.~976--979, 2013.
+
+\bibitem{hu2009}
+N.~Hu, J.~Zhang, and P.~A. Pavlou, ``Overcoming the J-shaped distribution of product
+reviews,'' \emph{Commun. ACM}, vol.~52, no.~10, pp.~144--147, 2009.
+
+\bibitem{marchsmith1995}
+S.~T. March and G.~F. Smith, ``Design and natural science research on information
+technology,'' \emph{Decis. Support Syst.}, vol.~15, no.~4, pp.~251--266, 1995.
+
+\bibitem{hevner2004}
+A.~R. Hevner, S.~T. March, J.~Park, and S.~Ram, ``Design science in information systems
+research,'' \emph{MIS Quart.}, vol.~28, no.~1, pp.~75--106, 2004.
+
+\bibitem{gregorhevner2013}
+S.~Gregor and A.~R. Hevner, ``Positioning and presenting design science research for
+maximum impact,'' \emph{MIS Quart.}, vol.~37, no.~2, pp.~337--355, 2013.
+
+\bibitem{gregorjones2007}
+D.~Jones and S.~Gregor, ``The anatomy of a design theory,'' \emph{J. Assoc. Inf. Syst.},
+vol.~8, no.~5, pp.~312--335, 2007.
+
+\bibitem{venable2016}
+J.~Venable, J.~Pries-Heje, and R.~Baskerville, ``FEDS: A framework for evaluation in
+design science research,'' \emph{Eur. J. Inf. Syst.}, vol.~25, no.~1, pp.~77--89, 2016.
+
+\bibitem{brendel2023}
+A.~B. Brendel, J.~T. Brennecke, B.~M. Hillmann, and L.~M. Kolbe, ``The design of a decision
+support system for computation of carsharing pricing areas and its influence on vehicle
+distribution,'' \emph{IEEE Trans. Eng. Manag.}, vol.~70, no.~3, pp.~819--833, 2023.
+
+%% ---- prescriptive analytics and predict-then-optimize ---------------
+
+\bibitem{arnott2014}
+D.~Arnott and G.~Pervan, ``A critical analysis of decision support systems research
+revisited: The rise of design science,'' \emph{J. Inf. Technol.}, vol.~29, no.~4,
+pp.~269--293, 2014.
+
+\bibitem{song2022}
+C.~Song, J.~Luo, K.~H\"oltt\"a-Otto, W.~Seering, and K.~Otto, ``Crowdfunding for design
+innovation: Prediction model with critical factors,'' \emph{IEEE Trans. Eng. Manag.},
+vol.~69, no.~4, pp.~1565--1576, 2022.
+
+\bibitem{sadana2025}
+U.~Sadana, A.~Chenreddy, E.~Delage, A.~Forel, E.~Frejinger, and T.~Vidal, ``A survey of
+contextual optimization methods for decision-making under uncertainty,'' \emph{Eur. J. Oper.
+Res.}, vol.~320, no.~2, pp.~271--289, 2025.
+
+\bibitem{bertsimaskim2023}
+D.~Bertsimas and C.~W. Kim, ``A prescriptive machine learning approach to mixed-integer
+convex optimization,'' \emph{INFORMS J. Comput.}, vol.~35, no.~6, pp.~1225--1241, 2023.
+
+\bibitem{huang2019}
+T.~Huang, D.~Bergman, and R.~Gopal, ``Predictive and prescriptive analytics for location
+selection of add-on retail products,'' \emph{Prod. Oper. Manag.}, vol.~28, no.~7,
+pp.~1858--1877, 2019.
+
+\bibitem{ma2022}
+S.~Ma, P.~Dong, and X.~Cai, ``Hierarchical optimization for green product line design,''
+\emph{IEEE Trans. Eng. Manag.}, vol.~69, no.~4, pp.~1197--1205, 2022.
+
+\bibitem{lee2019}
+H.~Lee, J.~Lim, K.~Lee, and C.~O. Kim, ``Agent simulation-based ordinal optimisation for new
+product design,'' \emph{J. Oper. Res. Soc.}, vol.~70, no.~3, pp.~502--515, 2019.
+
+%% ---- interpretability and attribution -------------------------------
+
+\bibitem{notz2024}
+P.~M. Notz and R.~Pibernik, ``Explainable subgradient tree boosting for prescriptive
+analytics in operations management,'' \emph{Eur. J. Oper. Res.}, vol.~312, no.~3,
+pp.~1119--1133, 2024.
+
+\bibitem{zhao2025}
+Y.~Zhao, J.~Wang, S.~Wang, J.~Zheng, and M.~Lv, ``Using explainable deep learning to improve
+decision quality: Evidence from carbon trading market,'' \emph{Omega}, vol.~133,
+art.~103281, 2025.
+
+%% ---- behavioural response to algorithmic advice ---------------------
+%% ---- 2026 entry. Added 2026-08-21, verified against
+%% Crossref by DOI: title, author given names, journal, volume, article
+%% number and year each read off the record, not from a search snippet.
+%% Added because the bibliography previously stopped at 2025 while the
+%% paper is submitted in 2026 - a gap a reviewer reads as disengagement
+%% from current work. Each carries an argument; none is decoration.
+
+\bibitem{strobl2008}
+C.~Strobl, A.-L. Boulesteix, T.~Kneib, T.~Augustin, and A.~Zeileis, ``Conditional variable
+importance for random forests,'' \emph{BMC Bioinformatics}, vol.~9, art.~307, 2008.
+
+\bibitem{hooker2021}
+G.~Hooker, L.~Mentch, and S.~Zhou, ``Unrestricted permutation forces extrapolation:
+Variable importance requires at least one more model, or there is no free variable
+importance,'' \emph{Statist. Comput.}, vol.~31, no.~6, 2021,
+doi: 10.1007/s11222-021-10057-z.
+
+\bibitem{shrestha2019}
+Y.~R. Shrestha, S.~M. Ben-Menahem, and G.~von Krogh, ``Organizational decision-making
+structures in the age of artificial intelligence,'' \emph{California Manag. Rev.},
+vol.~61, no.~4, pp.~66--83, 2019.
+
+\bibitem{songhori2025}
+M.~J. Songhori, V.~Volkov, and J.~Kratzer, ``Unravelling crowdfunding success: A multimethod
+analysis of project characteristics, thematic content, and temporal factors across
+Kickstarter categories,'' \emph{IEEE Trans. Eng. Manag.}, vol.~72, pp.~3291--3304, 2025.
+
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

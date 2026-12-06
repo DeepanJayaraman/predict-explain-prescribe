@@ -1,0 +1,47 @@
+%% =====================================================================
+%% MANAGERIAL RELEVANCE STATEMENT
+%%
+%% REQUIRED BY IEEE TEM. The Guidelines for Authors ask for a 150-200
+%% word statement "to clearly state the paper's expected contribution to
+%% practice", on the first page of the submission. Placement here, after
+%% \end{frontmatter} and before Section 1, puts it between the
+%% abstract/keywords and the body, which is where the TEM version of this
+%% paper carried it.
+%%
+%% THIS IS A REWRITE, NOT A RESTORATION. The statement existed in the
+%% IEEE TEM version and was deleted in the DSS repositioning, but it
+%% cannot be reinstated as it stood: it rested on the claim that
+%% "accuracy was unchanged across a twentyfold increase in training
+%% data", which the move from 3 seeds to 20 seeds FALSIFIED. ROC-AUC
+%% rises 0.747 -> 0.785 with non-overlapping endpoint intervals. The
+%% surviving claim is RELATIVE convergence - accuracy reaches its ceiling
+%% far earlier than attribution does - and this statement is written on
+%% that claim. Do not restore the old wording from the TEM version.
+%%
+%% The fourth caution (what a tool should do with an unreliable
+%% attribution) is new since the gate-variant evaluation, and the third
+%% sentence's pricing caveat is new since the ground-truth scoring. Both
+%% are concessions; both belong here because a manager can act on them.
+%%
+%% CONSISTENCY OBLIGATION: this statement, the abstract, Section 7 and
+%% highlights.tex must agree. If a caution changes in one, check all four.
+%%
+%% 199 words. TEM's range is 150-200, so there is room for about four
+%% words and no more. Re-count after any edit.
+%% =====================================================================
+
+\section*{Managerial Relevance Statement}
+
+Engineering managers increasingly have access to tools that forecast product outcomes, but a
+forecast does not resolve a design choice, because the levers that raise predicted acceptance
+are the levers that constrain margin and schedule. The artifact evaluated here turns a forecast into an explicit menu of design options, each
+priced in development months, percentage points of acceptance, and currency. The weighting
+across competing objectives then stays a managerial decision rather than an analyst's default. Four cautions
+follow from the evaluation. A tool's forecasting accuracy is no evidence that its explanations are reliable. On simulated
+and real product-launch data alike, accuracy came within a few percent of its ceiling at sample
+sizes where the attributed effect of most design variables could not be resolved. An importance ranking read alone can direct effort at the wrong
+attribute wherever design attributes are correlated, as they are in most markets. What a tool
+does with an unreliable attribution matters more than detecting one, and the intuitive
+responses --- fixing the attribute at a typical value, or requiring it to stay above one ---
+proved worse than leaving the search unconstrained. And the figures attached to a
+recommendation are the system's predictions, not measurements.

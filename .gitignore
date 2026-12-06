@@ -1,12 +1,21 @@
 # ---------------------------------------------------------------------
-# This repository holds the REPLICATION CODE AND DATA only.
+# MANUSCRIPT SOURCES ARE NOW TRACKED, decided 2026-12-06.
 #
-# The manuscript sources are deliberately excluded. The paper is under
-# peer review, the review model is anonymised, and the drafting notes in
-# those files are internal working material. Do not remove these rules
-# to "include everything" without deciding that question first.
+# The earlier rule excluded manuscript/ entirely, on the grounds that the
+# paper was under anonymised review and the drafting notes are internal
+# working material. Both are still true, and the .tex files still carry
+# their drafting notes; the authors have decided to accept that and keep
+# the sources under version control. tools/strip_comments.py builds a
+# comment-free copy for upload, so the notes need never ship.
+#
+# THREE NARROWER EXCLUSIONS REPLACE IT. The first is the one that still
+# matters: this repository is public, and a LaTeX comment is as readable
+# as body text once pushed.
 # ---------------------------------------------------------------------
-manuscript/
+manuscript/title_page.tex
+manuscript/_pre_reduction_backup/
+manuscript/*.pdf
+manuscript/*.spl
 overleaf/
 literature/
 DSS_overleaf.zip

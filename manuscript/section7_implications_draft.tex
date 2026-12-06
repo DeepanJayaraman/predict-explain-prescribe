@@ -1,0 +1,135 @@
+%% =====================================================================
+%% RESTORED 2026-08-16 after being cut earlier the same day.
+%%
+%% It was cut to close a 34-page limit, on an estimate that 34 pages was
+%% worth ~9,000 words. That estimate was wrong. Sampled DSS manuscripts
+%% fit 12,963-13,915 words into exactly 34 pages - 330-380 words/page
+%% against the 270 assumed - so the limit is worth 11,000-14,000 words and
+%% this paper's ~12,500 is unremarkable for the journal. Cutting the
+%% section bought only 2 pages and cost the paper its only sustained claim
+%% on the DSS scope category 'DSS impact on decision makers'.
+%%
+%% The four passages relocated into 5.1, 5.2, 5.4 and 8 during the cut have
+%% been removed again, so nothing here is duplicated downstream. If this
+%% section is ever cut a second time, those four passages are recorded in
+%% CHANGES.md #28 and can be reinstated from there.
+%%
+%% Numbering note: with this section present, Limitations is 8 and
+%% Conclusion is 9. The cover letter references section numbers directly
+%% and must track this.
+%% =====================================================================
+
+%% =====================================================================
+%% Paper A — SECTION 7: MANAGERIAL IMPLICATIONS (draft 2, 2026-08-15)
+%% Target: Decision Support Systems (Elsevier)
+%%
+%% This is the paper's only claim on the second half of the DSS scope
+%% category "DSS Evaluation and Impact" — impact on decision makers.
+%% It is a NORMATIVE claim, not an empirical one: no manager was
+%% studied, and note 6 below is what keeps that honest. The section has
+%% to be actionable enough to earn the category without implying
+%% evidence the paper does not have.
+%%
+%% Organised around DECISIONS A MANAGER MAKES about such tools, not
+%% around the paper's sections. Each subsection ends with something
+%% actionable.
+%% =====================================================================
+\subsection{Implications for practice}\label{sec:implications}
+
+The managerial relevance statement on the first page sets out what a manager should ask of a
+tool of this kind. Two further cautions concern procurement rather than use, and one concerns
+the manager's own work.
+
+\textbf{Reading recommendations.} Structured optimisation accounted for under a fifth of the artifact's advantage over design by
+prevailing convention; most of it came from having a fitted model at all. A procurement
+decision that rests on the elegance of an optimisation method rather than on the underlying
+model is therefore likely misdirected. Form matters more. A tool
+returning a single configuration has silently chosen the weighting across competing
+objectives, and that weighting is a managerial judgment, not a technical parameter. Ask to see
+the frontier, ask which of its positions survive resampling --- the set here was not stable
+--- and ask which quantities on it were measured and which the system predicted.
+
+\textbf{What cannot be delegated.} The input that matters most is not the data or the
+algorithm but the specification of the decision itself: which attributes are treated as
+decisions, what bounds them, and which objectives genuinely oppose one another. An earlier specification of this study made three attributes controllable and left profit out
+of the objective set. Lowering price then raised predicted acceptance at no cost, and the
+frontier collapsed to four configurations differing only in price. The tool was working correctly and
+its output was useless, because the problem it had been given did not contain the tension that
+makes product design difficult, and nothing in the model could have detected this. The return on a decision-support system therefore depends less on the analytics than on whether
+the decision has been posed so that the trade-offs a firm actually faces appear in it. That
+framing work belongs to the manager who owns the decision.
+
+%% =====================================================================
+%% DRAFTING NOTES
+%%
+%% 1. ~1,000 words. Practitioner register throughout — shorter sentences,
+%%    no equations, no section cross-references to §5/§6 tables. A
+%%    manager should be able to read §7 alone and act on it.
+%%
+%% 2. EVERY SUBSECTION ENDS ACTIONABLE: ask for the baseline; ask what
+%%    the explanations were validated against; ask to see the frontier;
+%%    do the framing work yourself. Abstract "implications for practice"
+%%    language would not earn the scope category; a reader has to be able
+%%    to act on this section without reading §5.
+%%
+%% 3. §7.4 IS THE STRONGEST SUBSECTION and is placed last deliberately.
+%%    It reports the paper's own failed specification as the worked
+%%    example. Naming a mistake you made is more persuasive than
+%%    describing one others might make, and it is the only part of §7
+%%    that a reader could not have anticipated.
+%%
+%% 4. PAPER B BOUNDARY — §7.2. The claims here are: (a) accuracy does
+%%    not establish explanation reliability; (b) rankings redistribute
+%%    credit under correlation, cite Strobl; (c) an unresolved attribute
+%%    gets stripped from a recommendation. All three are PROCEDURAL and
+%%    belong to Paper A. NOT stated: the direction of misattribution,
+%%    that markets systematically generate the correlation, or any claim
+%%    about what managers come to believe as a result. Check against
+%%    ../NOVELTY.md before every resubmission — this section is written
+%%    for a practitioner audience and will attract requests to
+%%    "explain why", which is exactly the drift to resist.
+%%
+%% 5. THE MANAGERIAL RELEVANCE STATEMENT NO LONGER EXISTS. It was a TEM
+%%    requirement and was removed in the DSS repositioning; its content
+%%    now lives in highlights.tex and in this section. The consistency
+%%    obligation therefore runs §7 <-> highlights.tex <-> abstract. If a
+%%    caution changes here, check all three.
+%%
+%% 7. REVISED after the ground-truth, gate-variant, field and estimator
+%%    results. THREE CHANGES, all of them concessions:
+%%      (a) §7.1 gained the field data ceiling and the finding that the
+%%          simplest estimator predicted best. The second is awkward for
+%%          the artifact and belongs here anyway: it is advice a manager
+%%          can act on, and DP1 in §6.1 makes the same concession.
+%%      (b) §7.2 NO LONGER PRESENTS A GATE AS THE REMEDY. It previously
+%%          ended by saying an explanation layer running before the
+%%          recommendation 'can' detect the problem, which is true and
+%%          was being read as though detection were sufficient. Gating
+%%          as this paper implemented it makes the recommendation worse
+%%          against ground truth. The paragraph now separates detection
+%%          from response and names the response that worked. DO NOT
+%%          revert this to the shorter version; it would advertise a
+%%          remedy the paper's own evaluation falsifies.
+%%      (c) §7.3 states that a priced frontier's figures are predictions
+%%          and were wrong by roughly a factor of two in both directions.
+%%    Note 5's consistency obligation (§7 <-> highlights.tex <-> abstract)
+%%    is NOT yet discharged for (b) and (c): neither the abstract nor the
+%%    highlights mentions the response rule or the mispricing.
+%%
+%% 8. CUT FROM ~795 WORDS TO ~270 on 2026-12-05 for the TEM page limit.
+%%    The four cautions of the old 7.1 and 7.2 now live ONLY in
+%%    managerial_relevance.tex, which TEM requires on the first page and
+%%    which states them in the same practitioner register. THE CONTENT IS
+%%    NOT LOST, but the consistency obligation of note 5 is now tighter
+%%    than before: if a caution changes, it changes in the managerial
+%%    relevance statement, and §7 no longer provides a second home for it.
+%%    7.4's failed-specification example is KEPT IN FULL - it is the only
+%%    place in the paper where it appears, and note 3 explains why it is
+%%    the strongest material in the section.
+%%    The pre-cut section is at
+%%    scratchpad/bak2/section7_implications_draft.tex for the session, and
+%%    in git history thereafter.
+%%%% 6. Deliberately NOT included: any claim that managers using this
+%%    pipeline make better decisions. No human subjects were studied.
+%%    §8 states this as a limitation; §7 must not imply otherwise.
+%% =====================================================================
