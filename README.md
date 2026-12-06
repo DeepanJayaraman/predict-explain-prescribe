@@ -1,6 +1,6 @@
 # Predict, Explain, Prescribe
 
-Replication code and data for *Explanation as a Precondition for Prescriptive Search in Product Design Decision Support*.
+Replication code and data for *Predict, Explain, Prescribe: Gating Design Search on Attribution Reliability*.
 
 Prescriptive analytics normally couples learning to decision making where the optimisation program is **known** and estimation supplies its parameters. In a design problem the objective **is** the learned model, so the search inherits whatever that model attributes to each design variable — correctly or otherwise. This repository implements a decision-support artifact in which explanation governs the passage from the model layer to the solver: where a fitted model's attribution of a design variable is unresolved, that variable is **constrained** in the search rather than released to it.
 

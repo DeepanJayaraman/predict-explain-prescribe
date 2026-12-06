@@ -152,8 +152,15 @@ def run_pipeline(N=5000, seed=42, n_rep=50, verbose=True, figures=False,
         pdv = np.asarray(partial_dependence(rf_clf, Xte, [j], kind="average",
                                             grid_resolution=20)["average"]).ravel()
         rng_pd = float(pdv.max() - pdv.min())
+        # ADDITIVE 2026-11-09: pd_first/pd_last/pd_slope record the DIRECTION of
+        # the partial-dependence trend, not just its range. The gate verdict below
+        # is unchanged -- it still uses only ci_covers_zero and pd_range. These
+        # columns exist so gate_variants.py can test a direction-aware response,
+        # which the published median-or-above rule does not use.
         rows.append({"feature": f, "pi_mean": m, "ci_covers_zero": bool(lo <= 0 <= hi),
-                     "pd_range": rng_pd, "unstable": bool(lo <= 0 <= hi) and rng_pd >= PD_MIN})
+                     "pd_range": rng_pd, "unstable": bool(lo <= 0 <= hi) and rng_pd >= PD_MIN,
+                     "pd_first": float(pdv[0]), "pd_last": float(pdv[-1]),
+                     "pd_slope": float(np.polyfit(np.arange(len(pdv)), pdv, 1)[0])})
     stab = pd.DataFrame(rows)
 
     say("\n=== ATTRIBUTION STABILITY GATE (DP2) ===")
@@ -355,6 +362,19 @@ def run_pipeline(N=5000, seed=42, n_rep=50, verbose=True, figures=False,
         out["_stab"] = stab.copy()            # per-variable gate diagnostics
         out["_art_g_idx"] = int(art_g.name)   # row in cand, so it can be
                                               # placed on the mean surface
+
+        # ADDITIVE 2026-11-09, for ground_truth_check.py (reviewer request).
+        # The full attribute vector of BOTH recommendations, so each can be
+        # scored against the generator's closed-form expected outcome rather
+        # than against the fitted model's own prediction. Nothing above this
+        # block is altered: these are read off art / art_g as already chosen.
+        _ATTRS = ["Complexity", "Price", "Dev_Time", "Quality",
+                  "Usability", "Mktg_Spend"]
+        out["_art_cfg"] = {k: art[k] for k in _ATTRS}       # ungated
+        out["_art_g_cfg"] = {k: art_g[k] for k in _ATTRS}   # gated
+        out["_art_idx"] = int(art.name)
+        out["_gate_floor"] = dict(GATE_FLOOR)
+        out["_search_sentiment"] = 0.0        # the value evaluate() uses
 
     return out
 
