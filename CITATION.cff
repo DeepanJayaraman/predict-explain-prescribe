@@ -20,16 +20,17 @@ authors:
 repository-code: "https://github.com/DeepanJayaraman/predict-explain-prescribe"
 # Concept DOI: always resolves to the latest version. A reproducibility
 # statement should pin an immutable artifact instead, so the paper cites a
-# VERSION DOI. v1.0.0's is 10.5281/zenodo.22033982. v1.1.0's is minted by
-# Zenodo when the release is published and must be added below, and to the
-# camera-ready data-availability statement in manuscript/main.tex, as soon
-# as it exists. Until then the paper's statement is not true of the
-# analyses added in v1.1.0.
+# VERSION DOI: 10.5281/zenodo.24981748 for v1.1.0, which is the
+# one in the camera-ready data-availability statement in
+# manuscript/main.tex. v1.0.0's was 10.5281/zenodo.22033982.
 doi: "10.5281/zenodo.22033981"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.22033981"
     description: "Concept DOI — resolves to the latest version"
+  - type: doi
+    value: "10.5281/zenodo.24981748"
+    description: "Version DOI — v1.1.0, the release cited in the paper"
   - type: doi
     value: "10.5281/zenodo.22033982"
     description: "Version DOI — v1.0.0, superseded; code only, August 2026"
