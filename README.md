@@ -129,7 +129,12 @@ Two DOIs exist and they are not interchangeable:
 | DOI | Resolves to | Use it for |
 |---|---|---|
 | `10.5281/zenodo.22033981` | always the latest version | general citation — this is the one in `CITATION.cff` |
-| `10.5281/zenodo.22033982` | v1.0.0, immutable | pinning the exact code behind a reported result |
+| `10.5281/zenodo.22033982` | v1.0.0, immutable | superseded: code only, as of August 2026 |
+
+The version DOI for **v1.1.0** is minted by Zenodo when that release is
+published, and is the one to cite for any result produced by the field
+replication, the ground-truth scoring, the gate response rules or the
+estimator comparison. v1.0.0 predates all four.
 
 `CITATION.cff` carries the full metadata, and GitHub's *Cite this repository* button reads it.
 
