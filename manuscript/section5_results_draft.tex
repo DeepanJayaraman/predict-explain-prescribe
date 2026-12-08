@@ -31,8 +31,8 @@
 %% =====================================================================
 \section{Results}\label{sec:results}
 
-All results below are means over 20 independent generator seeds at each sample size,
-reported with 95\% confidence intervals on the mean.
+All results below are means over 20 independent generator seeds at each sample size, reported
+with 95\% confidence intervals on the mean.
 
 \subsection{Predictive performance (RQ1)}\label{sec:results-pred}
 
@@ -40,16 +40,16 @@ Across sample sizes from 500 to 10{,}000 the random-forest classifier attains RO
 from 0.747 [0.727, 0.768] to 0.785 [0.781, 0.789] (Table~\ref{tab:sweep}). The improvement is
 real but small, and it is exhausted early: the intervals at $N=5{,}000$ and $N=10{,}000$
 overlap almost entirely, so a twofold increase in training data beyond five thousand
-observations buys nothing measurable. Accuracy rises from 0.681 [0.663, 0.700] to 0.717
-[0.713, 0.721] against a majority-class baseline that is stable near 0.57, a gain of 10.9
-[8.9, 12.9] percentage points at the smallest sample and 14.6 [14.2, 15.0] at the largest.
-Revenue prediction reaches $R^2 = 0.391$ [0.385, 0.398] and satisfaction prediction $R^2 =
-0.266$ [0.258, 0.274], both likewise flattening by $N = 5{,}000$.
+observations buys nothing measurable. Accuracy rises from 0.681 [0.663, 0.700] to 0.717 [0.713,
+0.721] against a majority-class baseline that is stable near 0.57, a gain of 10.9 [8.9, 12.9]
+percentage points at the smallest sample and 14.6 [14.2, 15.0] at the largest. Revenue
+prediction reaches $R^2 = 0.391$ [0.385, 0.398] and satisfaction prediction $R^2 = 0.266$
+[0.258, 0.274], both likewise flattening by $N = 5{,}000$.
 
 The ceiling is the finding. Twenty times the data buys 0.038 of ROC-AUC and then stops:
 performance is bounded by the calibrated environment rather than by the data available to fit
-it. Read against the trivial baseline DP1 requires, the informative statistic remains the
-AUC, which establishes ranking ability rather than reliable point classification.
+it. Read against the trivial baseline DP1 requires, the informative statistic remains the AUC,
+which establishes ranking ability rather than reliable point classification.
 
 \subsection{Attribution resolution and the gate (RQ2)}\label{sec:results-gate}
 
@@ -60,25 +60,24 @@ AUC, which establishes ranking ability rather than reliable point classification
 %% Figure S2 there, with the same caption.
 
 Attribution behaves quite differently. Table~\ref{tab:sweep} reports the number of decision
-variables the DP2 gate declines to resolve --- those whose permutation-importance interval
-covers zero while partial dependence shows a material effect --- against sample size. At $N =
-500$ the gate flags 3.95 [3.46, 4.44] of five decision variables; at $N = 10{,}000$ it flags
-0.05 [0.00, 0.15]. Quality's attributed sign is unresolved in 19 of 20 seeds at $N = 500$ and
-resolved in all 20 at $N \ge 5{,}000$. The five do not resolve together: price and development
-time are resolved in at least 90\% of seeds by $N = 2{,}500$, quality by $N = 5{,}000$, and
-usability and marketing spend not until $N = 10{,}000$ --- a fourfold spread in the data each
-attribute of a single decision requires.
+variables the DP2 gate declines to resolve (those whose permutation-importance interval covers
+zero while partial dependence shows a material effect) against sample size. At $N = 500$ the
+gate flags 3.95 [3.46, 4.44] of five decision variables; at $N = 10{,}000$ it flags 0.05 [0.00,
+0.15]. Quality's attributed sign is unresolved in 19 of 20 seeds at $N = 500$ and resolved in
+all 20 at $N \ge 5{,}000$. The five do not resolve together: price and development time are
+resolved in at least 90\% of seeds by $N = 2{,}500$, quality by $N = 5{,}000$, and usability and marketing spend not until $N = 10{,}000$, a fourfold spread in the data each attribute of a
+single decision requires.
 
-The consequences propagate. The admissible region grows from 6.4\% of feasible
-configurations at $N = 500$ to 97.5\% at $N = 10{,}000$, and the gated frontier from 8.5
-[5.4, 11.5] non-dominated positions to 22.5 [20.3, 24.6]. Gating also surrenders profit, on the model's own reckoning: gated against unconstrained, both
-scored by the fitted model. That cost is indistinguishable from zero at $N = 500$ and $N =
-2{,}500$, significantly negative only at $N = 1{,}000$ ($-14.5\%$), and exactly zero at $N \ge
-5{,}000$, where both frontiers select the same configuration in every seed
-(Table~\ref{tab:sweep}). On the model's own terms that is
-how a gate should behave: costless where the model is reliable, with a cost at the bottom of
-the range that is real but imprecisely estimated. It is also the wrong quantity, since the
-model pricing the constraint is the model the constraint exists to distrust.
+The consequences propagate. The admissible region grows from 6.4\% of feasible configurations
+at $N = 500$ to 97.5\% at $N = 10{,}000$, and the gated frontier from 8.5 [5.4, 11.5]
+non-dominated positions to 22.5 [20.3, 24.6]. Gating also surrenders profit, on the model's own
+reckoning: gated against unconstrained, both scored by the fitted model. That cost is
+indistinguishable from zero at $N = 500$ and $N = 2{,}500$, significantly negative only at $N =
+1{,}000$ ($-14.5\%$), and exactly zero at $N \ge 5{,}000$, where both frontiers select the same
+configuration in every seed (Table~\ref{tab:sweep}). On the model's own terms that is how a
+gate should behave: costless where the model is reliable, with a cost at the bottom of the
+range that is real but imprecisely estimated. It is also the wrong quantity, since the model
+pricing the constraint is the model the constraint exists to distrust.
 Section~\ref{sec:results-truth} scores the same recommendations against the environment and
 reaches a different conclusion.
 
@@ -104,10 +103,10 @@ $N$ & AUC & Vars gated & Gated space & Gate cost & Search \\
          & \scriptsize[$-10.7$, 3.5] & \scriptsize[5.4, 15.5] \\[2pt]
 5{,}000  & 0.785 & 0.35 & 86.2 & $0.0$   & 12.3 \\
          & \scriptsize[0.779, 0.790] & \scriptsize[0.00, 0.70] & \scriptsize[72.8, 99.7]
-         & --- & \scriptsize[7.1, 17.4] \\[2pt]
+         & n/a & \scriptsize[7.1, 17.4] \\[2pt]
 10{,}000 & 0.785 & 0.05 & 97.5 & $0.0$   & 8.8 \\
          & \scriptsize[0.781, 0.789] & \scriptsize[0.00, 0.15] & \scriptsize[92.3, 100]
-         & --- & \scriptsize[6.1, 11.5] \\
+         & n/a & \scriptsize[6.1, 11.5] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -115,9 +114,8 @@ $N$ & AUC & Vars gated & Gated space & Gate cost & Search \\
 Read together, Sections~\ref{sec:results-pred} and \ref{sec:results-gate} establish the result
 we regard as most consequential for practice. \emph{Predictive accuracy and attribution
 reliability converge at different rates, and accuracy converges first.}
-Table~\ref{tab:converge} states the contrast in the only terms that make the two
-commensurable, each expressed as a proportion of the value it reaches at the largest sample
-size evaluated.
+Table~\ref{tab:converge} states the contrast in the only terms that make the two commensurable,
+each expressed as a proportion of the value it reaches at the largest sample size evaluated.
 
 \begin{table}[t]
 \caption{Relative convergence. Accuracy is essentially complete at a sample size where
@@ -138,34 +136,35 @@ $N$ & ROC-AUC attained & Attributions resolved \\
 \end{tabular}
 \end{table}
 
-At $N = 500$ the model has attained 95\% of the discriminating performance it will ever
-reach, while the gate resolves the attributed effect of one of five design variables. A
-practitioner reading the AUC there, and seeing it barely improve thereafter, would reasonably
-conclude the model had converged: on the evidence of its forecasts it very nearly has, and on
-the evidence of its attributions it has not begun. Good forecasts therefore do not license
-trust in the explanations, and an artifact treating explanation as a reporting layer over a
-validated predictor has no mechanism for detecting the difference. This is the substantive case
-for DP2 as a gating condition rather than a documentation convention.
+At $N = 500$ the model has attained 95\% of the discriminating performance it will ever reach,
+while the gate resolves the attributed effect of one of five design variables. A practitioner
+reading the AUC there, and seeing it barely improve thereafter, would reasonably conclude the
+model had converged: on the evidence of its forecasts it very nearly has, and on the evidence
+of its attributions it has not begun. Good forecasts therefore do not license trust in the
+explanations, and an artifact treating explanation as a reporting layer over a validated
+predictor has no mechanism for detecting the difference. This is the substantive case for DP2
+as a gating condition rather than a documentation convention.
 
-One feature of the attribution persists at every sample size. Quality carries the largest coefficient in the generating utility, yet it is never ranked first
-on importance and rises above third in only four of the 100 runs. Its mean rank is 3.90 [3.42,
-4.38] at $N = 500$ and 3.55 [3.19, 3.91] at $N = 10{,}000$. Increasing $N$ resolves the
+One feature of the attribution persists at every sample size. Quality carries the largest
+coefficient in the generating utility, yet it is never ranked first on importance and rises
+above third in only four of the 100 runs. Its mean rank is 3.90 [3.42, 4.38] at $N = 500$ and
+3.55 [3.19, 3.91] at $N = 10{,}000$. Increasing $N$ resolves the
 \emph{sign} of quality's contribution without correcting its \emph{rank}. This is a known property of importance
-measurement under correlated predictors \cite{strobl2008, hooker2021} and we do not develop
-it further; the procedural implication --- that importance rankings should not be read alone
---- is DP2, and it does not depend on the mechanism.
+measurement under correlated predictors \cite{strobl2008, hooker2021} and we do not develop it
+further; the procedural implication (that importance rankings should not be read alone) is DP2,
+and it does not depend on the mechanism.
 
-One objection should be met directly. The gate is a significance criterion. The standard deviation of a permutation-importance
-estimate falls roughly as the inverse square root of the held-out sample, while the estimate
-converges to a constant, so the fall from 3.95 flagged variables to 0.05 may be read as a
-mechanical consequence of that scaling. That reading is correct as far as it goes, but the claim is about the \emph{ordering}, and the
-ordering is not derivable. ROC-AUC saturates once the model has captured the signal the
-environment makes recoverable. Attribution resolution depends instead on an attributed effect's
-size relative to its estimation noise, which the correlation structure among the predictors
-governs. Nothing
+One objection should be met directly. The gate is a significance criterion. The standard
+deviation of a permutation-importance estimate falls roughly as the inverse square root of the
+held-out sample, while the estimate converges to a constant, so the fall from 3.95 flagged
+variables to 0.05 may be read as a mechanical consequence of that scaling. That reading is
+correct as far as it goes, but the claim is about the \emph{ordering}, and the ordering is not
+derivable. ROC-AUC saturates once the model has captured the signal the environment makes
+recoverable. Attribution resolution depends instead on an attributed effect's size relative to
+its estimation noise, which the correlation structure among the predictors governs. Nothing
 ties the two rates together, so which saturates first is a property of the environment and not
-of the mathematics. Here it is accuracy, by a wide margin, and it is that gap --- not the
-existence of a trend --- that misleads a practitioner reading a validation report. The scaling
+of the mathematics. Here it is accuracy, by a wide margin, and it is that gap, not the
+existence of a trend, that misleads a practitioner reading a validation report. The scaling
 argument also accounts for the resolution of quality's attributed \emph{sign} but not its
 \emph{rank}: variance is what $N$ buys, and the rank failure is bias. That the mechanism is
 familiar is what makes the architectural consequence general, since such a decoupling should be
@@ -173,15 +172,14 @@ expected wherever design attributes are correlated and predictive signal is boun
 
 \subsection{The decision space and the frontier}\label{sec:results-space}
 
-Non-dominated screening over the feasible space of
-Section~\ref{sec:eval-prescribe} identifies between 19.7 [16.9, 22.5] and 25.9
-[21.5, 30.3] ungated frontier configurations. Because the grid is deterministic,
-membership can be counted across seeds, and it is markedly unstable: ninety
-configurations are non-dominated in at least one seed and none in all twenty. The
-selection is far steadier --- the scalarised rule picks only nine distinct
-configurations across the 20 seeds --- so instability in the frontier's tail does not
-propagate fully to the recommendation. Supplement~S1 reports the distribution and
-plots the space; Section~\ref{sec:dp3-revisited} reads the result for DP3.
+Non-dominated screening over the feasible space of Section~\ref{sec:eval-prescribe} identifies
+between 19.7 [16.9, 22.5] and 25.9 [21.5, 30.3] ungated frontier configurations. Because the
+grid is deterministic, membership can be counted across seeds, and it is markedly unstable:
+ninety configurations are non-dominated in at least one seed and none in all twenty. The
+selection is far steadier (the scalarised rule picks only nine distinct configurations across
+the 20 seeds), so instability in the frontier's tail does not propagate fully to the
+recommendation. Supplement~S1 reports the distribution and plots the space;
+Section~\ref{sec:dp3-revisited} reads the result for DP3.
 
 \subsection{Decision value of the prescriptive stage (RQ3)}\label{sec:results-presc}
 
@@ -193,12 +191,12 @@ predicted acceptance by 7.6 to 9.0 percentage points and predicted profit by 186
 positive at every sample size and in every seed, with the acceptance margin's interval
 excluding zero throughout. Against random search under the same gate and budget the advantage
 is modest: structured search's share of the artifact's total advantage runs from 8.8\% [6.1,
-11.5] to 13.9\% [6.3, 21.4] (Table~\ref{tab:sweep}), with no systematic relation to sample
-size and no interval reaching 20\%. The standardised margin over random search rises from 0.54
-[$-0.48$, 1.56] SD at $N = 500$, not distinguishable from zero, to 2.33 [1.75, 2.91] SD at
-$N = 10{,}000$, and the share of random draws beating the artifact falls from 28\% to 6\%.
-The remaining 86\% or more of the advantage over convention comes from having a fitted model
-at all.
+11.5] to 13.9\% [6.3, 21.4] (Table~\ref{tab:sweep}), with no systematic relation to sample size
+and no interval reaching 20\%. The standardised margin over random search rises from 0.54
+[$-0.48$, 1.56] SD at $N = 500$, not distinguishable from zero, to 2.33 [1.75, 2.91] SD at $N =
+10{,}000$, and the share of random draws beating the artifact falls from 28\% to 6\%. The
+remaining 86\% or more of the advantage over convention comes from having a fitted model at
+all.
 
 We report this because DP1 requires it and because it locates what the prescriptive stage
 contributes: structured screening is not where this artifact's value resides, and such an
@@ -206,38 +204,37 @@ artifact should not be justified by its optimisation machinery. Two qualificatio
 Section~\ref{sec:limitations}, are that the enumeration is a coarse grid and that the
 comparison scores only the selected configuration. The second bears on what the stage is for.
 What structured screening supplies and random sampling does not is the \emph{frontier itself}
---- random search returns one good configuration with no account of what was surrendered to
-obtain it --- and that is what DP3 claims and what the evidence supports.
+(random search returns one good configuration with no account of what was surrendered to obtain
+it), and that is what DP3 claims and what the evidence supports.
 
 \subsection{Sensitivity}\label{sec:results-sens}
 
-DP3 presumes the selected position responds to the objective weighting. Across four weightings the count of distinct selections is stable at 2.40 [2.08, 2.72] to 2.65
-[2.30, 3.00] of a possible four, so the frontier is partly but not fully expressive. Acceptance
-pulls the selection elsewhere in 78\% of runs, while the balanced and profit weightings
-coincide in 73\% --- a coincidence we report rather than replacing the weightings with ones
-that separate. The frontier is robust to the cost
-structure, which is an assumption rather than an estimate: tripling the quality-cost
-slope leaves frontier size within overlapping intervals and the gate identical, while
-the recommendation moves in the expected direction. Supplement~S2 gives both analyses
-in full, including the caution that the highest slope puts the selected price within
+DP3 presumes the selected position responds to the objective weighting. Across four weightings
+the count of distinct selections is stable at 2.40 [2.08, 2.72] to 2.65 [2.30, 3.00] of a
+possible four, so the frontier is partly but not fully expressive. Acceptance pulls the
+selection elsewhere in 78\% of runs, while the balanced and profit weightings coincide in 73\%:
+a coincidence we report rather than replacing the weightings with ones that separate. The
+frontier is robust to the cost structure, which is an assumption rather than an estimate:
+tripling the quality-cost slope leaves frontier size within overlapping intervals and the gate
+identical, while the recommendation moves in the expected direction. Supplement~S2 gives both
+analyses in full, including the caution that the highest slope puts the selected price within
 ten dollars of the enumerated range.
 
 \subsection{Recommendation quality against ground truth}\label{sec:results-truth}
 
-Every quantity reported so far scores a recommendation on the fitted model's own
-predictions. That is what a deployed system can observe and not what a manager wants to
-know. Because the generator is ours, the true expected outcome of any configuration is
-available in closed form, so recommendations can be scored against the environment instead.
-The true-optimal feasible configuration under the artifact's own weights --- low complexity,
-\$2{,}583, two months, quality 0.50, usability 0.90, marketing \$249k --- attains a true
+Every quantity reported so far scores a recommendation on the fitted model's own predictions.
+That is what a deployed system can observe and not what a manager wants to know. Because the
+generator is ours, the true expected outcome of any configuration is available in closed form,
+so recommendations can be scored against the environment instead. The true-optimal feasible configuration under the artifact's own weights (low complexity,
+\$2{,}583, two months, quality 0.50, usability 0.90, marketing \$249k) attains a true
 acceptance probability of 0.741 and true profit of \$1.83M, which gives regret a scale
 (Table~\ref{tab:truth}).
 
 \begin{table}[t]
 \caption{Recommendations scored on the generator's true expected outcomes rather than the
-model's predictions. Regret is the shortfall in the objective against the true-optimal
-feasible configuration; lower is better. The final two columns compare the profit the gate
-truly costs with the cost the artifact itself reports.\label{tab:truth}}
+model's predictions. Regret is the shortfall in the objective against the true-optimal feasible
+configuration; lower is better. The final two columns compare the profit the gate truly costs
+with the cost the artifact itself reports.\label{tab:truth}}
 \centering
 \small
 \begin{tabular}{rccccc}
@@ -255,48 +252,47 @@ $N$ & ungated & gated & true & as reported & improves $Z$ \\
 \end{tabular}
 \end{table}
 
-Three findings follow and two are adverse to the artifact. First, gating does not improve
-the recommendation: scored against the environment, the gated recommendation attains a better
-objective than the ungated one in 2 of 100 runs, and wherever the gate binds it roughly
-doubles regret --- 0.115 to 0.266, 0.093 to 0.206, 0.058 to 0.131, a factor between 2.21 and
-2.31 that is stable in $N$ --- costing 6.0\% to 8.3\% of true profit. Second, the cost the
-artifact reports for gating is not the cost it incurs. The predicted figures of
-Section~\ref{sec:results-gate} understate the true cost at $N = 500$ ($-3.0\%$ against
-$-6.3\%$) and at $N = 2{,}500$ ($-3.6\%$ against $-6.0\%$) and overstate it at
-$N = 1{,}000$ ($-14.5\%$ against $-8.3\%$). The model misprices its own constraint in both
-directions, which no correction factor absorbs and which is what should be expected when the
-quantity doing the pricing is the quantity under suspicion.
+Three findings follow and two are adverse to the artifact. First, gating does not improve the
+recommendation: scored against the environment, the gated recommendation attains a better
+objective than the ungated one in 2 of 100 runs, and wherever the gate binds it roughly doubles
+regret (0.115 to 0.266, 0.093 to 0.206, 0.058 to 0.131, a factor between 2.21 and 2.31 that is
+stable in $N$) costing 6.0\% to 8.3\% of true profit. Second, the cost the artifact reports for
+gating is not the cost it incurs. The predicted figures of Section~\ref{sec:results-gate}
+understate the true cost at $N = 500$ ($-3.0\%$ against $-6.3\%$) and at $N = 2{,}500$
+($-3.6\%$ against $-6.0\%$) and overstate it at $N = 1{,}000$ ($-14.5\%$ against $-8.3\%$). The
+model misprices its own constraint in both directions, which no correction factor absorbs and
+which is what should be expected when the quantity doing the pricing is the quantity under
+suspicion.
 
 Third, the cause is structural rather than statistical, and it lies in the gate's
 operationalisation rather than its purpose. Constraining a flagged variable to values at or
 above its training median imposes a direction as well as a restriction, and the direction is
 harmless for three of the five variables and wrong for two. Flooring price, usability or
 marketing spend costs nothing, because the optimum lies at the top of each range; flooring
-development time or quality imposes regret of 0.2348 on the optimum before any estimation
-error enters --- four times the artifact's entire ungated regret at $N = 5{,}000$ --- because
-the optimum lies at the \emph{bottom} of both ranges and the schedule-quality cap of
+development time or quality imposes regret of 0.2348 on the optimum before any estimation error
+enters (four times the artifact's entire ungated regret at $N = 5{,}000$), because the optimum
+lies at the \emph{bottom} of both ranges and the schedule-quality cap of
 Section~\ref{sec:eval-dgp} couples them. Those two variables are precisely the two the gate
 flags most often at small samples: quality is unresolved in 19 of 20 seeds at $N = 500$ and
 development time in 11. A constraint meant to express ignorance about a variable's effect
 instead asserts a specific and incorrect claim about its sign.
 
-That locates the defect in the gate's response and not its detection, which invites
-the constructive question. Four response rules scored against the unconstrained search
-on the same fitted model within each run --- the published median-or-above rule, two
-rules taking the constraint's direction from a gradient rather than assuming it, and
-one pinning the variable at its median --- separate sharply. Only the rule directed by
-the \emph{objective} protects: it never attains higher true regret than the
-unconstrained search in any of the 100 runs, attains lower regret than no gate where
-the gate binds (0.078 against 0.089), beats the published rule 40 to nil with 60 ties,
-and is the least restrictive of the four. The direction it implies is the opposite of
-the one the artifact imposes and is unanimous across every flagged run. Two results
-are cautionary: pinning is the worst rule tested, worse than no gate in 54 of 100
-runs, and taking the direction from partial dependence --- the move DP2's own
-operationalisation suggests --- fails, returning no recommendation at all in 7 runs,
-because for development time the partial-dependence slope is $-0.0456$ while the
-objective slope is $+0.0583$. A gate that reads the model's explanation is reading the
-wrong surface; the quantity that must govern the constraint is the one the search is
-optimising. Supplement~S3 reports all four rules and the paired records.
+That locates the defect in the gate's response and not its detection, which invites the
+constructive question. Four response rules scored against the unconstrained search on the same
+fitted model within each run (the published median-or-above rule, two rules taking the
+constraint's direction from a gradient rather than assuming it, and one pinning the variable at
+its median) separate sharply. Only the rule directed by the \emph{objective} protects: it never
+attains higher true regret than the unconstrained search in any of the 100 runs, attains lower
+regret than no gate where the gate binds (0.078 against 0.089), beats the published rule 40 to
+nil with 60 ties, and is the least restrictive of the four. The direction it implies is the
+opposite of the one the artifact imposes and is unanimous across every flagged run. Two results
+are cautionary: pinning is the worst rule tested, worse than no gate in 54 of 100 runs, and
+taking the direction from partial dependence (the move DP2's own operationalisation suggests)
+fails, returning no recommendation at all in 7 runs, because for development time the
+partial-dependence slope is $-0.0456$ while the objective slope is $+0.0583$. A gate that reads
+the model's explanation is reading the wrong surface; the quantity that must govern the
+constraint is the one the search is optimising. Supplement~S3 reports all four rules and the
+paired records.
 
 \subsection{Field replication (RQ1, RQ2)}\label{sec:results-field}
 
@@ -308,9 +304,9 @@ both gate thresholds, and the 20-seed standard inherited unchanged, reproduces i
 
 \begin{table}[t]
 \caption{Field replication on 69{,}219 resolved Kickstarter campaigns, beside the simulation.
-Means over 20 seeds. Attainment is expressed against each setting's own terminal value,
-$N = 50{,}000$ for the field corpus and $N = 10{,}000$ for the simulation, so the two columns
-are comparable in shape and not in level.\label{tab:field}}
+Means over 20 seeds. Attainment is expressed against each setting's own terminal value, $N =
+50{,}000$ for the field corpus and $N = 10{,}000$ for the simulation, so the two columns are
+comparable in shape and not in level.\label{tab:field}}
 \centering
 \small
 \begin{tabular}{rccccc}
@@ -325,15 +321,15 @@ $N$ & ROC-AUC & AUC attained & Attributions & AUC attained & Attributions \\
 2{,}500  & 0.830 & 99.2 & 79  & 98.7 & 76 \\
 5{,}000  & 0.830 & 99.3 & 93  & 99.9 & 93 \\
 10{,}000 & 0.833 & 99.6 & 99  & 100  & 99 \\
-25{,}000 & 0.834 & 99.7 & 100 & ---  & --- \\
-50{,}000 & 0.836 & 100  & 100 & ---  & --- \\
+25{,}000 & 0.834 & 99.7 & 100 & n/a  & n/a \\
+50{,}000 & 0.836 & 100  & 100 & n/a  & n/a \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Predictive accuracy is not flat in sample size here either: ROC-AUC rises from 0.808 [0.789,
 0.827] at $N = 500$ to 0.836 [0.835, 0.838] at $N = 50{,}000$, endpoint intervals that do not
-overlap. What is flat is the margin over knowing nothing --- accuracy stays between 0.801 and
+overlap. What is flat is the margin over knowing nothing: accuracy stays between 0.801 and
 0.811 against a majority-class baseline between 0.756 and 0.761, a gain of four to five points
 that does not grow across a hundredfold increase in data. The $F_1$ reversal of
 Section~\ref{sec:results-pred} does not recur: the all-positive rule wins on $F_1$ in 2 of 140
@@ -342,30 +338,29 @@ won in simulation. A baseline of 0.76 rather than 0.57 sharpens the point DP1 ex
 since a model reporting 80\% accuracy here stands four points above a constant prediction and
 only a discrimination measure reveals it.
 
-Attribution behaves differently, and how differently is quantitatively close to the
-simulation. The gate declines to resolve 3.05 [2.56, 3.54] of five decision variables at
-$N = 500$, where every seed leaves at least one unresolved, and none at $N \geq 25{,}000$. Read
-as relative convergence, against Table~\ref{tab:converge} for the simulated
-contrast, ROC-AUC reaches 96.6\% of its terminal value at $N = 500$ and 99.2\%
-at $N = 2{,}500$ while attribution resolution stands at 39\% and 79\%: gaps of 57.6 and 20.2
-points against 74.2 and 22.7 in the simulation. From $N = 2{,}500$ upward the two settings
-agree to within 2.5 points, and at $N = 5{,}000$ and $N = 10{,}000$ the mean number of gated
-variables is identical in both (0.35 and 0.05). No threshold was adjusted to obtain that
-agreement.
+Attribution behaves differently, and how differently is quantitatively close to the simulation.
+The gate declines to resolve 3.05 [2.56, 3.54] of five decision variables at $N = 500$, where
+every seed leaves at least one unresolved, and none at $N \geq 25{,}000$. Read as relative
+convergence, against Table~\ref{tab:converge} for the simulated contrast, ROC-AUC reaches
+96.6\% of its terminal value at $N = 500$ and 99.2\% at $N = 2{,}500$ while attribution
+resolution stands at 39\% and 79\%: gaps of 57.6 and 20.2 points against 74.2 and 22.7 in the
+simulation. From $N = 2{,}500$ upward the two settings agree to within 2.5 points, and at $N =
+5{,}000$ and $N = 10{,}000$ the mean number of gated variables is identical in both (0.35 and
+0.05). No threshold was adjusted to obtain that agreement.
 
-Two features of the field result were not arranged. First, the gate's second condition ---
-requiring a material partial-dependence effect before an attribute is called unresolved ---
-does work the importance interval alone cannot. Across the 700 variable-runs the interval
-covers zero in 251, and in 127 of those the second condition spares the variable: the two
-conditions disagree in half the ambiguous cases, and they disagree where the design intends.
-Blurb length carries the smallest mean importance at every sample size, between 0.0007 and
-0.0030; its interval covers zero in 111 of 140 runs and the second condition spares it in 101,
-every such run at $N \geq 2{,}500$. Log goal and preparation time are spared in none of their
-49 ambiguous runs, because when their importance is unresolved their partial dependence is
-material and the flag is correct. An importance measure alone cannot distinguish an attribute
-that does not matter from one whose effect is unresolved; here the second condition draws that
-distinction 127 times. Second, the variables do not resolve together: blurb length resolves in
-at least 90\% of seeds by $N = 1{,}000$, log goal and preparation time by $N = 2{,}500$, video
+Two features of the field result were not arranged. First, the gate's second condition
+(requiring a material partial-dependence effect before an attribute is called unresolved) does
+work the importance interval alone cannot. Across the 700 variable-runs the interval covers
+zero in 251, and in 127 of those the second condition spares the variable: the two conditions
+disagree in half the ambiguous cases, and they disagree where the design intends. Blurb length
+carries the smallest mean importance at every sample size, between 0.0007 and 0.0030; its
+interval covers zero in 111 of 140 runs and the second condition spares it in 101, every such
+run at $N \geq 2{,}500$. Log goal and preparation time are spared in none of their 49 ambiguous
+runs, because when their importance is unresolved their partial dependence is material and the
+flag is correct. An importance measure alone cannot distinguish an attribute that does not
+matter from one whose effect is unresolved; here the second condition draws that distinction
+127 times. Second, the variables do not resolve together: blurb length resolves in at least
+90\% of seeds by $N = 1{,}000$, log goal and preparation time by $N = 2{,}500$, video
 production by $N = 5{,}000$, and campaign duration not until $N = 10{,}000$. The attribute
 needing ten times the data of the easiest is the analogue of development duration, an ordering
 the pooled count conceals and a manager would need.
@@ -380,21 +375,20 @@ permitted.
 
 \subsection{Is the divergence a property of the estimator?}\label{sec:results-estimator}
 
-Section~\ref{sec:results-field} answers one half of the objection that the convergence
-finding is an artifact of how the data were made; the other half is the estimator. The
-generating utility is additive and linear under a logistic link, so an $L_2$-penalised
-logistic regression spans the generator's own function space: it is \emph{correctly
-specified} here and the random forest is not. It is also the better predictor, exceeding the
-forest's ROC-AUC in 18 of 20 seeds at $N = 500$ and in all 20 at every larger sample, with
-non-overlapping terminal intervals --- so the artifact's learner is not the best available
-predictor of its own environment, and we concede the point rather than explain it away. The
-divergence nevertheless survives correct specification: at $N = 500$ the correctly specified
-model has attained 97.7\% of the performance it will ever reach while the gate declines to
-resolve 3.30 of five variables, a separation of 63.7 points against the forest's 74.2, and
-gradient boosting's separation is 74.2 points, equal to the forest's to one decimal. The
-order in which variables resolve is identical under all three estimators. Supplement~S4
-reports the sweep for all three, the two qualifications that bound it, and the reproduction
-of the published random-forest figures to four decimal places.
+Section~\ref{sec:results-field} answers one half of the objection that the convergence finding
+is an artifact of how the data were made; the other half is the estimator. The generating
+utility is additive and linear under a logistic link, so an $L_2$-penalised logistic regression
+spans the generator's own function space: it is \emph{correctly specified} here and the random
+forest is not. It is also the better predictor, exceeding the forest's ROC-AUC in 18 of 20
+seeds at $N = 500$ and in all 20 at every larger sample, with non-overlapping terminal intervals, so the artifact's learner is not the best available predictor of its own
+environment, and we concede the point rather than explain it away. The divergence nevertheless
+survives correct specification: at $N = 500$ the correctly specified model has attained 97.7\%
+of the performance it will ever reach while the gate declines to resolve 3.30 of five
+variables, a separation of 63.7 points against the forest's 74.2, and gradient boosting's
+separation is 74.2 points, equal to the forest's to one decimal. The order in which variables
+resolve is identical under all three estimators. Supplement~S4 reports the sweep for all three,
+the two qualifications that bound it, and the reproduction of the published random-forest
+figures to four decimal places.
 
 %% =====================================================================
 %% DRAFTING NOTES — DRAFT 4

@@ -19,9 +19,9 @@
 \subsection{Methodological grounding}\label{sec:grounding}
 
 The mode of inquiry is design science: constructing and evaluating an artifact for a class of
-problems, assessed by whether it works and why \cite{marchsmith1995, hevner2004}.
-The claim is not a hypothesis about how design attributes affect product outcomes but that an
-arrangement of known components solves a problem the prevailing arrangement does not --- an
+problems, assessed by whether it works and why \cite{marchsmith1995, hevner2004}. The claim is
+not a hypothesis about how design attributes affect product outcomes but that an arrangement of
+known components solves a problem the prevailing arrangement does not, an
 \emph{improvement} \cite{gregorhevner2013}, whose knowledge form is a set of design
 principles, the level at which such work generalises \cite{gregorjones2007}.
 
@@ -43,13 +43,12 @@ designed and where it fails, not what it would do in deployment.
 
 A development team chooses a product configuration under fixed budget and schedule. Write
 $\mathbf{x} = (\mathbf{x}_c, \mathbf{x}_e)$ for a candidate's attributes, where the
-controllable vector $\mathbf{x}_c = (k, p, t, q, u, m)$ collects the team's decisions ---
-feature complexity, price, development duration, engineered quality, usability and marketing
-outlay --- and $\mathbf{x}_e$ the inherited conditions, principally market sentiment. Realised
-outcomes are acceptance $y_s \in \{0,1\}$, revenue $y_r$ and satisfaction $y_q$, and learned
-models $\hat{f}_s(\mathbf{x})$, $\hat{f}_r(\mathbf{x})$ estimate acceptance probability and
-revenue at any configuration. This is where the analytics literature of
-Section~\ref{sec:lit} terminates.
+controllable vector $\mathbf{x}_c = (k, p, t, q, u, m)$ collects the team's decisions (feature
+complexity, price, development duration, engineered quality, usability and marketing outlay),
+and $\mathbf{x}_e$ the inherited conditions, principally market sentiment. Realised outcomes
+are acceptance $y_s \in \{0,1\}$, revenue $y_r$ and satisfaction $y_q$, and learned models
+$\hat{f}_s(\mathbf{x})$, $\hat{f}_r(\mathbf{x})$ estimate acceptance probability and revenue at
+any configuration. This is where the analytics literature of Section~\ref{sec:lit} terminates.
 
 The decision is a constrained search rather than an estimation. Two conditions bound the
 feasible set: engineering effort takes time, so $q \le \bar{q}(t)$; and unit cost $c(q,k)$
@@ -59,8 +58,8 @@ The feasible region is therefore
 \mathcal{X}_c = \{ \mathbf{x}_c : q \le \bar{q}(t),\; p > c(q,k) \}.
 \end{equation}
 Within it the objectives conflict by construction: shortening development caps attainable
-quality, reducing price compresses the margin on every unit, and marketing outlay raises
-demand while being deducted from profit. With predicted profit
+quality, reducing price compresses the margin on every unit, and marketing outlay raises demand
+while being deducted from profit. With predicted profit
 \begin{equation}
 \hat{\pi}(\mathbf{x}) = \big(p - c(q,k)\big)\,\hat{n}(\mathbf{x}) - m,
 \qquad \hat{n} = \hat{f}_r(\mathbf{x})/p ,
@@ -71,11 +70,12 @@ the team faces the vector objective
 \end{equation}
 with $t_n$, $\hat{\pi}_n$ normalised duration and profit, all components for minimisation. No
 single $\mathbf{x}_c \in \mathcal{X}_c$ minimises all three, so there is no optimum to report,
-only a frontier among which the team must choose on priorities the data cannot supply. Three requirements follow. The artifact must (R1) estimate outcomes from controllable
-attributes, with performance honestly described. It must (R2) make the basis of those estimates
-open to inspection, since guidance that cannot be questioned will not displace managerial
-judgment. And it must (R3) return the trade-off structure rather than one configuration, since
-the weighting across objectives is a managerial prerogative and not a modelling choice.
+only a frontier among which the team must choose on priorities the data cannot supply. Three
+requirements follow. The artifact must (R1) estimate outcomes from controllable attributes,
+with performance honestly described. It must (R2) make the basis of those estimates open to
+inspection, since guidance that cannot be questioned will not displace managerial judgment. And
+it must (R3) return the trade-off structure rather than one configuration, since the weighting
+across objectives is a managerial prerogative and not a modelling choice.
 
 \subsection{Architecture}\label{sec:architecture}
 
@@ -96,29 +96,28 @@ the weighting across objectives is a managerial prerogative and not a modelling 
 %% \end{figure*}
 
 
-Three stages operate on one design decision, and what distinguishes the architecture is not
-the stages individually but what passes between them; DP1 to DP3 attach to the stages they
-govern. \textbf{Stage 1 (prediction)} fits tree-based ensemble classifiers estimating
-acceptance from the full attribute vector, and regression models estimating revenue and
-satisfaction; it returns scoring functions evaluable at configurations never observed in
-training. \textbf{Stage 2 (explanation)} applies feature-importance and partial-dependence
-analyses to those fitted models, serving two consumers: it translates model behaviour into
-design language for the manager, and it exposes to the analyst whether the attributions are
-stable enough for the scoring functions to be trusted in Stage 3. The second role is what
-conventional deployments omit --- explanation is typically produced after a recommendation,
-as justification, rather than before it, as a validity check --- and
-Section~\ref{sec:results-gate} shows the omission is consequential. \textbf{Stage 3
-(prescription)} enumerates candidate configurations across $\mathcal{X}_c$, screens them for
-feasibility, scores them with the Stage 1 models and the cost structure, and filters for
-Pareto optimality \cite{deb2001}, returning the non-dominated set with each position priced
-in months of development, percentage points of predicted acceptance, and currency of
-predicted profit.
+Three stages operate on one design decision, and what distinguishes the architecture is not the
+stages individually but what passes between them; DP1 to DP3 attach to the stages they govern.
+\textbf{Stage 1 (prediction)} fits tree-based ensemble classifiers estimating acceptance from
+the full attribute vector, and regression models estimating revenue and satisfaction; it
+returns scoring functions evaluable at configurations never observed in training. \textbf{Stage
+2 (explanation)} applies feature-importance and partial-dependence analyses to those fitted
+models, serving two consumers: it translates model behaviour into design language for the
+manager, and it exposes to the analyst whether the attributions are stable enough for the
+scoring functions to be trusted in Stage 3. The second role is what conventional deployments
+omit (explanation is typically produced after a recommendation, as justification, rather than
+before it, as a validity check), and Section~\ref{sec:results-gate} shows the omission is
+consequential. \textbf{Stage 3 (prescription)} enumerates candidate configurations across
+$\mathcal{X}_c$, screens them for feasibility, scores them with the Stage 1 models and the cost
+structure, and filters for Pareto optimality \cite{deb2001}, returning the non-dominated set
+with each position priced in months of development, percentage points of predicted acceptance,
+and currency of predicted profit.
 
 The information flow is therefore prediction $\rightarrow$ explanation $\rightarrow$
 prescription: the explanatory stage governs what the model layer is permitted to pass to the
 solver, gating rather than merely annotating, so that a manager receives a frontier, the
-reasoning that produced it, and an account of where that reasoning is fragile. Every
-component is conventional and established practice in applied decision support
+reasoning that produced it, and an account of where that reasoning is fragile. Every component
+is conventional and established practice in applied decision support
 \cite{alnammari2023}; the contribution is the architecture and the rules governing its
 construction.
 
@@ -128,7 +127,7 @@ Three principles govern how artifacts of this kind should be built. Each is stat
 justified, and instantiated in the implementation evaluated in Section~\ref{sec:eval};
 Section~\ref{sec:principles} returns to them in light of what the evaluation revealed.
 
-\subsubsection*{DP1 --- Benchmark against an alternative that could plausibly win}
+\subsubsection*{DP1: Benchmark against an alternative that could plausibly win}
 
 \emph{Report performance against both a trivial baseline and a competing search strategy
 operating under an equal evaluation budget.}
@@ -136,62 +135,64 @@ operating under an equal evaluation budget.}
 Decision-support systems are routinely credited with improvements measured against references
 that could not have competed \cite{arnott2014}. A configuration drawn from the extreme of an
 objective gradient will always beat the average of a sampled population, because the two are
-computed at structurally different points. The margin is arithmetic, not evidence. The rule has force because it can disconfirm --- if a
-frontier does not outperform random search at equal evaluation budget, the search machinery
-is not earning its place. We instantiate DP1 with a majority-class baseline for
-classification and, for the prescriptive stage, both random search under matched budget and a
-practitioner heuristic setting each attribute to its modal or median observed value ---
-design by prevailing convention.
+computed at structurally different points. The margin is arithmetic, not evidence. The rule has
+force because it can disconfirm (if a frontier does not outperform random search at equal
+evaluation budget, the search machinery is not earning its place. We instantiate DP1 with a
+majority-class baseline for classification and, for the prescriptive stage, both random search
+under matched budget and a practitioner heuristic setting each attribute to its modal or median
+observed value) design by prevailing convention.
 
-\subsubsection*{DP2 --- Never read an importance measure in isolation}
+\subsubsection*{DP2: Never read an importance measure in isolation}
 
 \emph{Pair every feature-importance ranking with partial-dependence or
 conditional-importance analysis before it informs a design decision.}
 
-Section~\ref{sec:lit-xai} gave the reason: permutation importance redistributes credit within
-a correlated group rather than recovering marginal effects \cite{strobl2008, hooker2021}, and
-design attributes are correlated in most markets \cite{tellis1987}, so any deployment reading
-a single ranking risks directing design effort at the wrong attribute. The principle is a construction rule rather than a diagnostic afterthought, and here it is a
-gating condition. Because Stage 2 precedes Stage 3, an unstable attribution is grounds for
-withholding a prescription and not merely for annotating one: a search that inherits a
-distorted attribution strips the under-attributed attribute out of its recommendation. We instantiate DP2 by computing permutation importance and partial
-dependence on the same held-out data and reporting both.
+Section~\ref{sec:lit-xai} gave the reason: permutation importance redistributes credit within a
+correlated group rather than recovering marginal effects \cite{strobl2008, hooker2021}, and
+design attributes are correlated in most markets \cite{tellis1987}, so any deployment reading a
+single ranking risks directing design effort at the wrong attribute. The principle is a
+construction rule rather than a diagnostic afterthought, and here it is a gating condition.
+Because Stage 2 precedes Stage 3, an unstable attribution is grounds for withholding a
+prescription and not merely for annotating one: a search that inherits a distorted attribution
+strips the under-attributed attribute out of its recommendation. We instantiate DP2 by
+computing permutation importance and partial dependence on the same held-out data and reporting
+both.
 
-\subsubsection*{DP3 --- Return a frontier, not a point}
+\subsubsection*{DP3: Return a frontier, not a point}
 
 \emph{Deliver the non-dominated set with each position expressed in the decision's own
 units, and leave the weighting to the decision maker.}
 
 A single recommendation presents as an answer what is in fact a choice, silently encoding
-objective weights the analyst rather than the manager has selected and foreclosing the
-judgment that organisational authority exists to exercise \cite{shrestha2019}. Reporting the
-frontier restores it: the machine supplies the attainable set and the cost of movement along
-it, the manager supplies the priorities. Pricing matters as much as the frontier itself,
-since a set of non-dominated vectors in normalised units is not actionable whereas positions
-expressed in months, percentage points, and currency are --- which is why predicted profit
-enters the objective set in (3) rather than being reported beside it. An interface
-requirement the solver cannot meet is a specification error, not a presentation choice.
+objective weights the analyst rather than the manager has selected and foreclosing the judgment
+that organisational authority exists to exercise \cite{shrestha2019}. Reporting the frontier
+restores it: the machine supplies the attainable set and the cost of movement along it, the
+manager supplies the priorities. Pricing matters as much as the frontier itself, since a set of
+non-dominated vectors in normalised units is not actionable whereas positions expressed in
+months, percentage points, and currency are: which is why predicted profit enters the objective
+set in (3) rather than being reported beside it. An interface requirement the solver cannot
+meet is a specification error, not a presentation choice.
 
-The principle carries a corollary. A frontier can express managerial preference only if the decision space admits the tensions
-that make the design problem a problem. Where the objective set leaves out a term that opposes
-the others --- profit, in the formulation above --- the optimum moves to a boundary and the
-frontier collapses to a corner, which any search procedure then finds trivially
-(Section~\ref{sec:results-space}). Specifying the
-decision space is therefore part of building the artifact, not a preliminary to it.
+The principle carries a corollary. A frontier can express managerial preference only if the
+decision space admits the tensions that make the design problem a problem. Where the objective
+set leaves out a term that opposes the others (profit, in the formulation above) the optimum
+moves to a boundary and the frontier collapses to a corner, which any search procedure then
+finds trivially (Section~\ref{sec:results-space}). Specifying the decision space is therefore
+part of building the artifact, not a preliminary to it.
 
 \subsection{Scope conditions}\label{sec:scope}
 
 The artifact assumes that design attributes are measurable and at least partly controllable;
 that outcome data linking attributes to market response is available or constructible; that a
-cost structure linking decisions to margin can be stated, even about; and that
-objectives can be articulated even where their relative weights cannot. Where attributes are
-not controllable the problem reverts to forecasting, and where a single objective dominates
-the frontier collapses; the architecture addresses the common intermediate case in which
-several objectives conflict, none dominates, and the weighting is contested. One further
-assumption is worth stating because a defensible alternative exists: the architecture
-explains an opaque model after fitting it \cite{rudin2019}. We take the post-hoc route
-because an interpretable model supplies attribution stability trivially and cannot be used to
-study it; Section~\ref{sec:limitations} states what that costs.
+cost structure linking decisions to margin can be stated, even about; and that objectives can
+be articulated even where their relative weights cannot. Where attributes are not controllable
+the problem reverts to forecasting, and where a single objective dominates the frontier
+collapses; the architecture addresses the common intermediate case in which several objectives
+conflict, none dominates, and the weighting is contested. One further assumption is worth
+stating because a defensible alternative exists: the architecture explains an opaque model
+after fitting it \cite{rudin2019}. We take the post-hoc route because an interpretable model
+supplies attribution stability trivially and cannot be used to study it;
+Section~\ref{sec:limitations} states what that costs.
 
 %% =====================================================================
 %% DRAFTING NOTES

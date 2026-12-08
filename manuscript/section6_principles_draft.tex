@@ -17,14 +17,14 @@
 
 We assess each principle stated in Section~\ref{sec:artifact} on one criterion: whether it
 disconfirmed something we would otherwise have claimed. A principle that never binds is a
-preference, and each of the three proved expensive --- DP1 cost this paper its headline
-figures, DP2 costs predicted profit wherever attributions are unresolved, DP3 costs the
-modelling effort of a decision space rich enough to yield an expressive frontier. DP2 proved
-expensive in a second, unintended sense: its operationalisation costs \emph{true} profit, and
-Section~\ref{sec:dp2-revisited} separates the principle, which survives, from the rule we
-built to implement it, which does not.
+preference, and each of the three proved expensive: DP1 cost this paper its headline figures,
+DP2 costs predicted profit wherever attributions are unresolved, DP3 costs the modelling effort
+of a decision space rich enough to yield an expressive frontier. DP2 proved expensive in a
+second, unintended sense: its operationalisation costs \emph{true} profit, and
+Section~\ref{sec:dp2-revisited} separates the principle, which survives, from the rule we built
+to implement it, which does not.
 
-\subsection{DP1 --- Benchmark against an alternative that could plausibly win}\label{sec:dp1-revisited}
+\subsection{DP1: Benchmark against an alternative that could plausibly win}\label{sec:dp1-revisited}
 
 DP1 bound three times, in each case against this paper's own earlier claims. At the predictive
 stage, reading accuracy against the majority-class rate reverses it: an accuracy near 0.70
@@ -35,15 +35,14 @@ points of headroom and the fitted model occupies five of them
 (Section~\ref{sec:results-field}). Reported alone, an accuracy of 0.81 invites the reading that
 the model resolves four fifths of the decision, where it resolves about a fifth of what the
 baseline leaves unresolved; ROC-AUC on the same fits is 0.836, creditable discrimination. The
-two readings diverge, and which one a reader receives is a choice of benchmark --- the
+two readings diverge, and which one a reader receives is a choice of benchmark: the
 circumstance DP1 exists to expose. One element does not carry over: the majority rule outscores
 the model on $F_1$ in 2 of 140 field runs against 9 of 20 in simulation, the field corpus never
 imposing that sample scarcity. At the prescriptive stage the rule bound harder. An earlier
 formulation benchmarked the recommendation against the mean sampled configuration and reported
 gains of 35 percentage points; that was an artifact of the comparison, the frontier sitting at
 the extreme of an objective gradient and the sample mean at the centroid. Random search under
-matched budget reduces structured search's share of the advantage to between 8.8\% and
-13.9\%.
+matched budget reduces structured search's share of the advantage to between 8.8\% and 13.9\%.
 
 \textbf{The estimator is an alternative that could plausibly win.} The third binding is where
 the rule is easiest to forget. We benchmarked the prediction against a majority-class rate and
@@ -61,18 +60,20 @@ model class.
 \textbf{Revision required.} DP1 as stated asks whether the artifact \emph{outperforms} the comparator, and that is not
 enough. Under the narrow decision-space specification the frontier beat random search in every
 one of 200 replications, while accounting for 2.4\% of the total advantage over unaided design:
-consistently better, and immaterially so. The
-rule should require decomposition, the margin over a competing search expressed as a share of
-the margin over unaided practice, because that ratio rather than the frequency of winning
-identifies which stage is doing the work. It should also name the estimator among the alternatives to be benchmarked, since an artifact's learner is a design choice on the same footing as its baseline and its search.
+consistently better, and immaterially so. The rule should require decomposition, the margin
+over a competing search expressed as a share of the margin over unaided practice, because that
+ratio rather than the frequency of winning identifies which stage is doing the work. It should
+also name the estimator among the alternatives to be benchmarked, since an artifact's learner
+is a design choice on the same footing as its baseline and its search.
 
-\subsection{DP2 --- Never read an importance measure in isolation}\label{sec:dp2-revisited}
+\subsection{DP2: Never read an importance measure in isolation}\label{sec:dp2-revisited}
 
 DP2 was stated as a reporting discipline and became the pipeline's most consequential
-architectural commitment --- and the one the evaluation damaged most. Scored on the model's own predictions, the gate behaves as a gate should: it binds when the
-model is unreliable and costs nothing when it is not. Scored against the environment it does
-not. It improves the recommendation in 2 of 100 runs, and roughly doubles regret wherever the
-constraint binds (Section~\ref{sec:results-truth}). We therefore separate the principle from its
+architectural commitment, and the one the evaluation damaged most. Scored on the model's own
+predictions, the gate behaves as a gate should: it binds when the model is unreliable and costs
+nothing when it is not. Scored against the environment it does not. It improves the
+recommendation in 2 of 100 runs, and roughly doubles regret wherever the constraint binds
+(Section~\ref{sec:results-truth}). We therefore separate the principle from its
 operationalisation, which earlier drafts did not. The principle survives, on the finding of
 Section~\ref{sec:results-gate}: because accuracy converges before attribution, no amount of
 predictive validation establishes that a model's explanations can be acted upon, and an
@@ -84,27 +85,27 @@ That justification would be weak if the divergence belonged to the environment w
 a principle drawn from a generator binds only inside it. The field replication rules that
 reading out. With both thresholds inherited unchanged, the two settings agree on the share of
 attributions resolved to within 2.5 percentage points from $N = 2{,}500$ upward
-(Section~\ref{sec:results-field}). Neither setting let us avoid one requirement we had not anticipated: \textbf{the gate is read
-per variable, not in aggregate}. Attributions resolve over a fourfold spread of sample sizes,
-not as a block. A pooled count, which is what a dashboard would display, therefore misstates
-the regime a manager occupies. Where four attributes are trustworthy the fifth is not, and the
-search is constrained by the fifth.
-DP2's prohibition on reading an importance measure in isolation extends to reading its own gate
-in aggregate, which falls on whoever implements the interface.
+(Section~\ref{sec:results-field}). Neither setting let us avoid one requirement we had not
+anticipated: \textbf{the gate is read per variable, not in aggregate}. Attributions resolve
+over a fourfold spread of sample sizes, not as a block. A pooled count, which is what a
+dashboard would display, therefore misstates the regime a manager occupies. Where four
+attributes are trustworthy the fifth is not, and the search is constrained by the fifth. DP2's
+prohibition on reading an importance measure in isolation extends to reading its own gate in
+aggregate, which falls on whoever implements the interface.
 
 \textbf{Revision required.} The operationalisation needs its second condition, which was not
 obvious in advance. An importance measure near zero is ambiguous between an irrelevant
 attribute and an unresolved one, and the two demand opposite responses, which requiring
 material partial dependence before flagging separates. In the simulation the condition almost
-never fired --- one sparing in 159 ambiguous variable-runs --- which we read as a property of an
+never fired (one sparing in 159 ambiguous variable-runs), which we read as a property of an
 environment in which every decision variable matters rather than as evidence the condition was
 unnecessary. The field corpus reverses the proportion, 127 sparings in 251 ambiguous runs, and
 discriminates in the intended direction rather than merely firing more often, sparing blurb
 length in 101 runs while log goal and preparation time are spared in none of their 49
 (Section~\ref{sec:results-field}). The second condition is load-bearing rather than a
-refinement, and the simulation understated it because the testbed we
-built contained no inconsequential attribute --- a limitation of the environment that only a
-different environment could expose.
+refinement, and the simulation understated it because the testbed we built contained no
+inconsequential attribute, a limitation of the environment that only a different environment
+could expose.
 
 \textbf{A second revision, and a larger one.} The gate's \emph{response} to an unresolved
 attribution is wrong, and we did not test its direction before adopting it. Constraining a
@@ -119,64 +120,69 @@ than derived from the objective, on which DP2 as stated is silent. A principle i
 designer to withhold a variable must specify what withholding means.
 
 The replacement is identified rather than merely called for, which is the one piece of good
-news here. Four response rules were scored on a common fitted model. The rule taking its direction from
-the objective gradient never does worse than leaving the search unconstrained. It attains lower
-regret than no gate where the gate binds, beats the published rule 40 to nil, and is the least
-restrictive of the four. DP2's operationalisation should therefore read: constrain an
-unresolved variable in the direction the objective implies, not toward a landmark of its
-training distribution. Two findings bound the credit this deserves. Pinning the variable at its
-median, the most literal reading of withholding it, is the worst rule tested, so the intuition
-that a severer constraint is a more cautious one is false. And taking the direction from partial dependence fails, although that is the signal DP2 already
-requires be inspected and the move a reader would make first. Partial dependence describes the
-predicted outcome, while the constraint must serve the objective, and for development time the
-two disagree in sign. DP2
-told the designer to look at partial dependence and we had not noticed that this is the wrong
-surface for deciding what to do next.
+news here. Four response rules were scored on a common fitted model. The rule taking its
+direction from the objective gradient never does worse than leaving the search unconstrained.
+It attains lower regret than no gate where the gate binds, beats the published rule 40 to nil,
+and is the least restrictive of the four. DP2's operationalisation should therefore read:
+constrain an unresolved variable in the direction the objective implies, not toward a landmark
+of its training distribution. Two findings bound the credit this deserves. Pinning the variable
+at its median, the most literal reading of withholding it, is the worst rule tested, so the
+intuition that a severer constraint is a more cautious one is false. And taking the direction
+from partial dependence fails, although that is the signal DP2 already requires be inspected
+and the move a reader would make first. Partial dependence describes the predicted outcome,
+while the constraint must serve the objective, and for development time the two disagree in
+sign. DP2 told the designer to look at partial dependence and we had not noticed that this is
+the wrong surface for deciding what to do next.
 
-\subsection{DP3 --- Return a frontier, not a point}\label{sec:dp3-revisited}
+\subsection{DP3: Return a frontier, not a point}\label{sec:dp3-revisited}
 
-DP3 received partial support, and its corollary proved more important than the principle. The frontier selected between 2.40 and 2.65 distinct configurations across four weightings:
+DP3 received partial support, and its corollary proved more important than the principle. The
+frontier selected between 2.40 and 2.65 distinct configurations across four weightings:
 expressive, but incompletely so. Part of the weakness is ours. The balanced weighting places
 half its weight on profit, so the sensitivity analysis did not vary the weightings as
-independently as it appeared to. Two further qualifications emerged. The corollary was a discovery, not an inference. An earlier specification with three decision
-attributes and no profit term produced four non-dominated configurations, all at minimum
-complexity and schedule. Only widening the space to six attributes with a profit objective
-raised the frontier to between 19.7 and 25.9 and made it respond to the weighting. And the frontier is not stable. None of the ninety configurations non-dominated in at least one
-seed is non-dominated in all twenty (Section~\ref{sec:results-space}), so the set handed to the
-manager is estimated and its tail reflects the sample. The selection is steadier than the
-frontier producing it.
+independently as it appeared to. Two further qualifications emerged. The corollary was a
+discovery, not an inference. An earlier specification with three decision attributes and no
+profit term produced four non-dominated configurations, all at minimum complexity and schedule.
+Only widening the space to six attributes with a profit objective raised the frontier to
+between 19.7 and 25.9 and made it respond to the weighting. And the frontier is not stable.
+None of the ninety configurations non-dominated in at least one seed is non-dominated in all
+twenty (Section~\ref{sec:results-space}), so the set handed to the manager is estimated and its
+tail reflects the sample. The selection is steadier than the frontier producing it.
 
-The third qualification is the most serious, and it falls on the half of DP3 that
-distinguishes it from ordinary multi-objective reporting: DP3 instructs the designer to return
-a set \emph{priced in the decision's own units}, so a manager can read what each position
-costs. Those prices are model predictions. Scored against the environment, they are wrong by roughly a factor of two in both directions
-wherever the gate binds (Section~\ref{sec:results-truth}). And the selected position carries a
-true regret of 0.057 to 0.060 even where the gate costs nothing, about 93\% of attainable
-profit --- a shortfall the artifact neither reports nor can detect. A priced frontier presents estimated quantities with
-the typographic authority of measured ones. The pricing is still worth doing, since a frontier
-without costs leaves the trade-off implicit; but the honest form of DP3 attaches an interval or
-a provenance to each price rather than a number.
+The third qualification is the most serious, and it falls on the half of DP3 that distinguishes
+it from ordinary multi-objective reporting: DP3 instructs the designer to return a set
+\emph{priced in the decision's own units}, so a manager can read what each position costs.
+Those prices are model predictions. Scored against the environment, they are wrong by roughly a
+factor of two in both directions wherever the gate binds (Section~\ref{sec:results-truth}). And
+the selected position carries a true regret of 0.057 to 0.060 even where the gate costs
+nothing, about 93\% of attainable profit, a shortfall the artifact neither reports nor can detect. A priced frontier presents estimated quantities with the typographic authority of
+measured ones. The pricing is still worth doing, since a frontier without costs leaves the
+trade-off implicit; but the honest form of DP3 attaches an interval or a provenance to each
+price rather than a number.
 
 \textbf{Revision required.} The corollary belongs in the body of the principle. As stated, DP3 tells the designer to return
 a frontier, and that instruction is empty unless the decision space has been specified so a
 meaningful frontier exists. Choosing which attributes are decisions, what constrains them and
-which objectives oppose which is where the design judgment sits. The stability result suggests a second amendment we note without developing, that a
-frontier should indicate which positions survive resampling. The pricing result compels a third, which we state more firmly because the evidence is direct.
-A frontier's prices are estimates from the same model the artifact has already found reason to
-doubt. The principle should require them to be shown as estimates: bounded where a ground truth
-exists, labelled as model output where it does not. This is the one revision here we cannot
-demonstrate is sufficient; we can show unqualified prices are wrong, not that any particular
-qualification would have led a manager to a better decision.
+which objectives oppose which is where the design judgment sits. The stability result suggests
+a second amendment we note without developing, that a frontier should indicate which positions
+survive resampling. The pricing result compels a third, which we state more firmly because the
+evidence is direct. A frontier's prices are estimates from the same model the artifact has
+already found reason to doubt. The principle should require them to be shown as estimates:
+bounded where a ground truth exists, labelled as model output where it does not. This is the
+one revision here we cannot demonstrate is sufficient; we can show unqualified prices are
+wrong, not that any particular qualification would have led a manager to a better decision.
 
 \subsection{An emergent principle: establish the data regime}\label{sec:dp4}
 
-One rule was not anticipated and arose from the evaluation. Accuracy and attribution reliability respond differently to sample size. Whether such an
-artifact is deployable therefore cannot be answered at a single $N$. At 500 observations it is
-not usable, on its own gate's assessment; at 10{,}000 it is usable and the gate costs nothing. The same architecture, environment and
-code yield opposite deployment verdicts. We therefore propose, as a candidate addition rather than a principle stated in advance, that
-such artifacts be evaluated across a range of training sample sizes and the usable regime
-reported. Performance at whichever sample size happened to be available says nothing about
-whether the tool works with less, which is the setting most adopters occupy.
+One rule was not anticipated and arose from the evaluation. Accuracy and attribution
+reliability respond differently to sample size. Whether such an artifact is deployable
+therefore cannot be answered at a single $N$. At 500 observations it is not usable, on its own
+gate's assessment; at 10{,}000 it is usable and the gate costs nothing. The same architecture,
+environment and code yield opposite deployment verdicts. We therefore propose, as a candidate
+addition rather than a principle stated in advance, that such artifacts be evaluated across a
+range of training sample sizes and the usable regime reported. Performance at whichever sample
+size happened to be available says nothing about whether the tool works with less, which is the
+setting most adopters occupy.
 
 %% =====================================================================
 %% DRAFTING NOTES

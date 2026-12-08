@@ -20,15 +20,16 @@
 \begin{abstract}
 Managers are increasingly offered decision support whose recommendations come from a fitted
 model rather than from a program an analyst specified. This paper asks when such a
-recommendation can be trusted. In a design decision the optimised objective is the fitted
-model itself, so the search inherits whatever that model attributes to each design variable
---- a condition predictive validation does not establish. We build and evaluate a system in which explanation governs that passage. Where a model's
-attribution of a design variable is unresolved, the search constrains the variable rather than
-releasing it, and the surviving non-dominated set is priced in the decision's own units. The contribution is the condition, a
-calibration protocol for simulated testbeds, and four design principles. Over 20 seeds and samples from 500 to 10{,}000, accuracy and attribution reliability converge
-at different rates, and accuracy converges first. At 500 observations the classifier attains
-95\% of the ROC-AUC it reaches at 10{,}000, while the gate leaves 3.95 of five variables
-unresolved. The divergence
+recommendation can be trusted. In a design decision the optimised objective is the fitted model
+itself, so the search inherits whatever that model attributes to each design variable: a
+condition predictive validation does not establish. We build and evaluate a system in which
+explanation governs that passage. Where a model's attribution of a design variable is
+unresolved, the search constrains the variable rather than releasing it, and the surviving
+non-dominated set is priced in the decision's own units. The contribution is the condition, a
+calibration protocol for simulated testbeds, and four design principles. Over 20 seeds and
+samples from 500 to 10{,}000, accuracy and attribution reliability converge at different rates,
+and accuracy converges first. At 500 observations the classifier attains 95\% of the ROC-AUC it
+reaches at 10{,}000, while the gate leaves 3.95 of five variables unresolved. The divergence
 replicates on 69{,}219 real product-launch records with no threshold retuned: accuracy reaches
 99\% of terminal value at 2{,}500 observations, where the gate needs ten times that sample to
 resolve every variable. Constraining such a variable by the objective rather than by the

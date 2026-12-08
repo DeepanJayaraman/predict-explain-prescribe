@@ -28,25 +28,30 @@
 \section{Related Work and Gaps}\label{sec:lit}
 
 Five decades of new-product research have produced a stable account of cycle time and its
-determinants \cite{griffin1997} and of failure rates: roughly two in five launched products
-do not succeed \cite{castellion2013}. What that literature establishes about drivers it does not establish about judgment
+determinants \cite{griffin1997} and of failure rates: roughly two in five launched products do
+not succeed \cite{castellion2013}. What that literature establishes about drivers it does not
+establish about judgment
 \cite{trott2024, vazquez2024}, and the bearing is direct. Experienced managers set aside base
 rates when judging whether a product will succeed. A system that reports its own performance
-without a base rate therefore repeats the error it was adopted to correct. Four subsections locate this work, and each closes on a gap.
+without a base rate therefore repeats the error it was adopted to correct. Four subsections
+locate this work, and each closes on a gap.
 
 \subsection{Decision support artifacts and the design-science tradition}\label{sec:lit-dss}
 
 Decision support is a design discipline before it is an empirical one, and its accumulated
-knowledge is knowledge about how to build systems that improve a decision \cite{marchsmith1995}. The model-driven branch is the relevant one, giving the decision maker a
+knowledge is knowledge about how to build systems that improve a decision
+\cite{marchsmith1995}. The model-driven branch is the relevant one, giving the decision maker a
 representation that can be exercised and interrogated rather than a channel to a stored answer
 \cite{powersharda2007}. What has changed is the model's provenance, once specified by an
 analyst and now frequently estimated from outcome data, which imports the estimator's
-uncertainty into the object the manager interrogates. Method expectations are well established \cite{hevner2004, gregorhevner2013, gregorjones2007,
-venable2016}, and Section~\ref{sec:grounding} states how this paper meets them. The
-engineering-management literature builds such artifacts too, and traces a deployed system's
-effect on the behaviour it was built to shape \cite{brendel2023}. That is the stronger
-evaluation, and the one this paper does not reach (Section~\ref{sec:limitations}). Assessments of the field find design-science work a growing share of it, but note that its
-artifacts are often evaluated weakly, or against benchmarks that could not have competed
+uncertainty into the object the manager interrogates. Method expectations are well established
+\cite{hevner2004, gregorhevner2013, gregorjones2007, venable2016}, and
+Section~\ref{sec:grounding} states how this paper meets them. The engineering-management
+literature builds such artifacts too, and traces a deployed system's effect on the behaviour it
+was built to shape \cite{brendel2023}. That is the stronger evaluation, and the one this paper
+does not reach (Section~\ref{sec:limitations}). Assessments of the field find design-science
+work a growing share of it, but note that its artifacts are often evaluated weakly, or against
+benchmarks that could not have competed
 \cite{arnott2014}. That is the ancestor of our first design principle, which
 Section~\ref{sec:results-presc} applies to our own artifact at a cost to the result we would
 otherwise have reported.
@@ -61,15 +66,16 @@ tree-based importance analysis \cite{alnammari2023}. And it predicts funding suc
 outcome is observable \cite{song2022}.
 
 The closest published work is Fazeli and Peng \cite{fazeli2024}, whose multiagent
-reinforcement-learning agents explore product-concept alternatives in an environment
-structured by Quality Function Deployment and Axiomatic Design. That is genuine automated search over a design space, and two differences separate it from this
-work. Their agents are rewarded against criteria supplied by design theory, where we score
-candidates with models fitted to observed outcomes, so our search inherits whatever the data
-supports and whatever it does not. And their method returns a developed concept, where ours
-returns a non-dominated set, priced in the decision's own units. Across
-the wider stream the deliverable stops at an estimate, which suffices for screening and
-not for design: a manager holding a calibrated acceptance probability for each of several
-thousand configurations still faces the question of which to build. This is the first gap.
+reinforcement-learning agents explore product-concept alternatives in an environment structured
+by Quality Function Deployment and Axiomatic Design. That is genuine automated search over a
+design space, and two differences separate it from this work. Their agents are rewarded against
+criteria supplied by design theory, where we score candidates with models fitted to observed
+outcomes, so our search inherits whatever the data supports and whatever it does not. And their
+method returns a developed concept, where ours returns a non-dominated set, priced in the
+decision's own units. Across the wider stream the deliverable stops at an estimate, which
+suffices for screening and not for design: a manager holding a calibrated acceptance
+probability for each of several thousand configurations still faces the question of which to
+build. This is the first gap.
 
 \subsection{From prediction to prescription}\label{sec:lit-prescriptive}
 
@@ -78,45 +84,43 @@ covariates, taking the decision against a conditional distribution of the uncert
 rather than an unconditional forecast \cite{bertsimas2020}, as in data-driven newsvendor
 formulations \cite{banrudin2019}. Predict-then-optimise sharpens it: what matters is not
 estimation accuracy but the decision regret estimation error induces, so training losses are
-aligned to the downstream optimisation \cite{elmachtoub2022}. The family is large enough to have been surveyed \cite{sadana2025}, and its applications share
-a shape: prescriptive learning for mixed-integer programs \cite{bertsimaskim2023}, predictive
-and prescriptive stages combined for a retail location decision \cite{huang2019}, a fitted
-model set inside an optimisation over known alternatives. All of it assumes an optimisation
-problem that is \emph{known}, with costs, constraints and objective structure specified, the
-learned part supplying uncertain parameters, and the features separate from the decision
-variables. The design problem does not have that shape:
-the decision variables are the model's inputs and the objective is the fitted estimate.
+aligned to the downstream optimisation \cite{elmachtoub2022}. The family is large enough to
+have been surveyed \cite{sadana2025}, and its applications share a shape: prescriptive learning
+for mixed-integer programs \cite{bertsimaskim2023}, predictive and prescriptive stages combined
+for a retail location decision \cite{huang2019}, a fitted model set inside an optimisation over
+known alternatives. All of it assumes an optimisation problem that is \emph{known}, with costs,
+constraints and objective structure specified, the learned part supplying uncertain parameters,
+and the features separate from the decision variables. The design problem does not have that
+shape: the decision variables are the model's inputs and the objective is the fitted estimate.
 Bertsimas and Kallus come closest, extending their framework to decisions that \emph{affect}
 the uncertain quantity by treating those components as covariates \cite{bertsimas2020}. That is
 the arrangement here. But their guarantees require the joint density of covariates and past
 decisions to be bounded away from zero on its support, and a search over configurations never
-built cannot satisfy that. Neither formulation asks whether the
-fitted model's credit assignment across the controllable variables is reliable enough to
-search over.
+built cannot satisfy that. Neither formulation asks whether the fitted model's credit
+assignment across the controllable variables is reliable enough to search over.
 
-Three consequences follow. The \emph{failure mode} differs. Where the program is known, estimation error disturbs a
-parameter, and the regret that follows can be bounded and trained against. Where the objective
-is learned, the error spreads across the controllable variables as \emph{attribution}, and a
-search maximising that objective avoids variables the model under-credits --- not because they
-do not matter, but because the model does not represent that they do. Decision-aware training does not reach this, and not for want of allocation:
-it is built on allocation \cite{elmachtoub2022}, but that reallocation is defined by a known
-feasible region and acts on predicted parameters distinct from the decision variables. The
+Three consequences follow. The \emph{failure mode} differs. Where the program is known,
+estimation error disturbs a parameter, and the regret that follows can be bounded and trained
+against. Where the objective is learned, the error spreads across the controllable variables as
+\emph{attribution}, and a search maximising that objective avoids variables the model under-credits, not because they do not matter but because the model does not represent that
+they do. Decision-aware training does not reach this, and not for want of allocation: it is
+built on allocation \cite{elmachtoub2022}, but that reallocation is defined by a known feasible
+region and acts on predicted parameters distinct from the decision variables. The
 \emph{diagnostic} differs: parameter uncertainty is estimable from the fitted model, whereas
 attribution reliability is a property of an explanation procedure applied to it and is
 established by no measure of predictive fit (Section~\ref{sec:results-gate}). And the
 \emph{deliverable} differs: where objectives conflict and their weighting is contested, a
-decision returned is a weighting imposed. Multi-objective methods are mature \cite{deb2001}
-and extend to non-dominated sets whose objectives are estimated by stochastic simulation
-rather than evaluated exactly, but a frontier is not what this line
-delivers.
+decision returned is a weighting imposed. Multi-objective methods are mature \cite{deb2001} and
+extend to non-dominated sets whose objectives are estimated by stochastic simulation rather
+than evaluated exactly, but a frontier is not what this line delivers.
 
 Multi-criteria methods address \emph{selection} instead, ordering candidates with known
 properties and interacting returns, where simple heuristics compete with optimisation
 \cite{durbach2020}; design searches a space whose alternatives do not yet exist and whose
 properties must be estimated by the model in question. Product design optimisation in
 operational research is instructive on the same point: a product line is configured over
-attributes with a specified cost and demand structure \cite{ma2022}, or candidate
-designs are compared by simulating a market of behavioural agents and ranking them ordinally
+attributes with a specified cost and demand structure \cite{ma2022}, or candidate designs are
+compared by simulating a market of behavioural agents and ranking them ordinally
 \cite{lee2019}. In each case the objective is \emph{built} rather than fitted, so the credit
 it assigns across design attributes is a modelling choice the analyst can inspect directly.
 That is what is given up when the objective is estimated from outcome data, and what the gate
@@ -129,30 +133,33 @@ trustworthy.
 Whether managers act on algorithmic guidance depends on whether they can interrogate it.
 Decision makers discount algorithmic advice after seeing it err \cite{dietvorst2015}, though
 they often weight algorithmic estimates heavily in unfamiliar tasks \cite{logg2019}, and
-methods for rendering model behaviour inspectable are correspondingly
-mature \cite{lundberg2017}. Applied decision research has adopted them in a consistent role and taken stock of it
+methods for rendering model behaviour inspectable are correspondingly mature
+\cite{lundberg2017}. Applied decision research has adopted them in a consistent role and taken
+stock of it
 \cite{debock2024}. Explanation supports counterfactual intervention on a predicted risk
 \cite{zhan2024}, maintenance forecasts read alongside their evidence \cite{kraus2019}, and the
-justifying of a consumer-lending decision to a third party \cite{bucker2022}. In each case explanation serves \emph{oversight} --- why a system produced
-an output, whether it warrants trust, what would have to change to avert a predicted failure.
-Two lines come closer, and separating them is the point. Explanation has been attached to a
-prescriptive model directly, so the policy a boosting procedure recommends can be read from its
-own structure \cite{notz2024}. Interpretability has been imposed on a learned policy rather
-than recovered after it. And an explanation layer has been shown to improve the decisions taken
-with a model's help \cite{zhao2025}. All of
-this explains a prescription already judged worth making. None asks the prior question.
+justifying of a consumer-lending decision to a third party \cite{bucker2022}. In each case
+explanation serves \emph{oversight}: why a system produced an output, whether it warrants
+trust, what would have to change to avert a predicted failure. Two lines come closer, and
+separating them is the point. Explanation has been attached to a prescriptive model directly,
+so the policy a boosting procedure recommends can be read from its own structure
+\cite{notz2024}. Interpretability has been imposed on a learned policy rather than recovered
+after it. And an explanation layer has been shown to improve the decisions taken with a model's
+help \cite{zhao2025}. All of this explains a prescription already judged worth making. None
+asks the prior question.
 
-That question is unexamined: not whether a manager can see why the model scored a
-configuration highly, but whether its attributions are stable enough to run a search over at
-all. Two recognised hazards make it consequential. Post-hoc explanation of an opaque model is
-no guarantee of a faithful account \cite{rudin2019}. And permutation importance is unreliable in exactly the case that matters here, where design
-attributes are correlated. Permuting one feature while holding a correlated one fixed evaluates
-the model off the data manifold, so the scores shuffle credit within the correlated group
-instead of recovering marginal effects \cite{strobl2008, hooker2021}. Design attributes are
-correlated in most markets, price and quality almost everywhere \cite{tellis1987}. The literature supplies the diagnosis and the methods but no
-rule: whether an unresolved attribution should preclude a prescription, what to do with the
-affected variable if it does, and what the withholding costs are unaddressed. This is the
-third gap, and it motivates treating the three stages as one architecture rather than
+That question is unexamined: not whether a manager can see why the model scored a configuration
+highly, but whether its attributions are stable enough to run a search over at all. Two
+recognised hazards make it consequential. Post-hoc explanation of an opaque model is no
+guarantee of a faithful account \cite{rudin2019}. And permutation importance is unreliable in
+exactly the case that matters here, where design attributes are correlated. Permuting one
+feature while holding a correlated one fixed evaluates the model off the data manifold, so the
+scores shuffle credit within the correlated group instead of recovering marginal effects
+\cite{strobl2008, hooker2021}. Design attributes are correlated in most markets, price and
+quality almost everywhere \cite{tellis1987}. The literature supplies the diagnosis and the
+methods but no rule: whether an unresolved attribution should preclude a prescription, what to
+do with the affected variable if it does, and what the withholding costs are unaddressed. This
+is the third gap, and it motivates treating the three stages as one architecture rather than
 separable components.
 
 \subsection{Synthesis and research questions}\label{sec:lit-synthesis}
@@ -160,14 +167,14 @@ separable components.
 The three gaps are cumulative, and the third conditions the second. Where a prescriptive stage
 searches a design space with a fitted model's scoring function, the reliability of that model's
 attributions is a precondition and not a matter of presentation. Predictive validation speaks
-to a different property, and is routinely treated as though it settled this one. A further difficulty conditions any response --- evaluating such an
-artifact requires observations of alternatives considered and not built, which field data
-does not contain (Section~\ref{sec:eval-why}). Four research questions follow.
+to a different property, and is routinely treated as though it settled this one. A further
+difficulty conditions any response: evaluating such an artifact requires observations of
+alternatives considered and not built, which field data does not contain
+(Section~\ref{sec:eval-why}). Four research questions follow.
 
 \begin{description}
 \item[RQ1.] What predictive performance is attainable from design attributes in a
-realistically calibrated design environment, and how does calibration alter that
-assessment?
+realistically calibrated design environment, and how does calibration alter that assessment?
 \item[RQ2.] Under what conditions are a model's attributions reliable enough to support
 prescription rather than description?
 \item[RQ3.] What decision value does coupling prediction to multi-objective search add

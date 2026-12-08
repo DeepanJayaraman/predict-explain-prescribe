@@ -17,23 +17,25 @@
 Evaluating a prescriptive artifact requires knowing what would have happened under designs
 considered and rejected, and field data does not contain this: firms record the products they
 built, not the configurations they declined. A predictive model can be validated against
-held-out outcomes; a recommendation cannot. Simulation is therefore the right first testbed \cite{venable2016}, but it carries its own
-hazard. A design space sampled uniformly over a hypercube holds configurations no manager would
-entertain, and a classifier that separates plausible from implausible products appears to
-perform well while learning nothing about the decisions a firm faces. We therefore anchor each sampled attribute to a published empirical
+held-out outcomes; a recommendation cannot. Simulation is therefore the right first testbed
+\cite{venable2016}, but it carries its own hazard. A design space sampled uniformly over a
+hypercube holds configurations no manager would entertain, and a classifier that separates
+plausible from implausible products appears to perform well while learning nothing about the
+decisions a firm faces. We therefore anchor each sampled attribute to a published empirical
 distribution wherever one exists and mark the remainder as assumptions. Four of the seven are
 anchored: price to quality at the meta-analytic correlation \cite{tellis1987}, development time
 to observed cycle times \cite{griffin1997}, usability to System Usability Scale norms
 \cite{bangor2008}, and sentiment to the observed skew of product ratings \cite{hu2009}.
 Feature complexity, quality's shape and marketing spend are modelling assumptions and are
-labelled as such. Supplement~S5 tabulates every distribution, range and basis. The intent is not realism in the sense of matching a particular market. It is a testbed whose
-properties are \emph{known before} the artifact is evaluated in it, so that performance can be
-credited to the artifact and not to the sampling.
+labelled as such. Supplement~S5 tabulates every distribution, range and basis. The intent is
+not realism in the sense of matching a particular market. It is a testbed whose properties are
+\emph{known before} the artifact is evaluated in it, so that performance can be credited to the
+artifact and not to the sampling.
 
 \subsection{The data-generating process}\label{sec:eval-dgp}
 
-Each replication generates $N$ product records over seven attributes.
-Supplement~S5 tabulates their distributions and calibration bases.
+Each replication generates $N$ product records over seven attributes. Supplement~S5 tabulates
+their distributions and calibration bases.
 
 %% TABLE 1 (tab:ranges) MOVED TO THE SUPPLEMENT 2026-12-06, where it is
 %% Table S3. The calibration claim it supported is now stated in the text
@@ -46,29 +48,30 @@ U = 1.2q + 1.0u + 0.6s + 0.5m_n - 1.0p_n - 0.8t_n + \delta_k ,
 \end{equation}
 where $q$, $u$ and $s$ denote quality, usability and sentiment; $m_n$, $p_n$ and $t_n$
 normalised marketing spend, price and duration; and $\delta_k \in \{0.15, 0, -0.2\}$ a
-complexity adjustment. Acceptance probability follows a logistic link,
-$p_{\mathrm{acc}} = [1 + e^{-3(U - 0.8)}]^{-1}$, with intercept and slope set so that
-about 42\% of simulated products fail, matching documented new-product failure rates
-\cite{castellion2013}. Price is a quality-weighted draw rather than an imposed correlation ---
-$p = 700 + 1883\,(0.24\,\tilde{q} + 0.76\,u)$ --- realising $r \approx 0.22$ against the
-meta-analytic $0.27$. Supplement~S6 gives the revenue, demand and satisfaction processes.
+complexity adjustment. Acceptance probability follows a logistic link, $p_{\mathrm{acc}} = [1 +
+e^{-3(U - 0.8)}]^{-1}$, with intercept and slope set so that about 42\% of simulated products
+fail, matching documented new-product failure rates
+\cite{castellion2013}. Price is a quality-weighted draw rather than an imposed correlation: $p = 700 +
+1883\,(0.24\,\tilde{q} + 0.76\,u)$, which realises $r \approx 0.22$ against the meta-analytic
+$0.27$. Supplement~S6 gives the revenue, demand and satisfaction processes.
 
-Three limits should be stated at the outset. The calibration disciplines the marginal distributions and one correlation, which leaves the
-remaining attributes independent by construction and therefore stylised. The utility weights in
-(4) are assumptions, chosen so that quality carries the largest coefficient and no single
-attribute dominates. And the marketing-spend range has no empirical anchor.
+Three limits should be stated at the outset. The calibration disciplines the marginal
+distributions and one correlation, which leaves the remaining attributes independent by
+construction and therefore stylised. The utility weights in (4) are assumptions, chosen so that
+quality carries the largest coefficient and no single attribute dominates. And the
+marketing-spend range has no empirical anchor.
 
 \subsection{Sample-size design}\label{sec:eval-sweep}
 
 Predictive accuracy and attribution reliability are distinct properties of the same fitted
 model and nothing guarantees they respond alike to training volume. The sweep characterises
 that dependence rather than demonstrating any particular form of it; that the two diverge as
-sharply as Section~\ref{sec:results-gate} reports was not anticipated. The artifact is evaluated across $N \in \{500,\ 1{,}000,\ 2{,}500,\ 5{,}000,\ 10{,}000\}$ with
-20 independent generator seeds at each level, giving 100 runs. Every quantity in
-Section~\ref{sec:results} is a mean over the 20 seeds, with a 95\% $t$-based confidence
-interval on 19 degrees of freedom. The replication count is not incidental: at three seeds
-several quantities that appear to be findings are indistinguishable from generator noise. We
-report no single-seed value anywhere.
+sharply as Section~\ref{sec:results-gate} reports was not anticipated. The artifact is
+evaluated across $N \in \{500,\ 1{,}000,\ 2{,}500,\ 5{,}000,\ 10{,}000\}$ with 20 independent
+generator seeds at each level, giving 100 runs. Every quantity in Section~\ref{sec:results} is
+a mean over the 20 seeds, with a 95\% $t$-based confidence interval on 19 degrees of freedom.
+The replication count is not incidental: at three seeds several quantities that appear to be
+findings are indistinguishable from generator noise. We report no single-seed value anywhere.
 
 \subsection{Implementation of the three stages}\label{sec:eval-predict}
 
@@ -79,53 +82,55 @@ satisfaction by random-forest regression. Supplement~S6 states every hyperparame
 ordinal-specific estimators are left to future work.
 
 \textbf{Explanation and the gate.}\label{sec:eval-gate} Permutation importance is computed on
-held-out data over 30 repeats, with partial dependence at grid resolution 20. Following DP2, an attribution is \emph{unresolved} when both conditions hold. First, the
-importance interval $\hat{\imath} \pm 1.96\,\hat{\sigma}$ covers zero, so the sign is not
-established. Second, partial dependence over the attribute's observed range moves predicted
-acceptance by at least 0.05, so the attribute is not merely irrelevant. The second condition is necessary because an importance
-estimate near zero is otherwise ambiguous between an irrelevant attribute and an unresolved
-one, which require opposite responses. The gate covers the five non-categorical decision
-variables --- price, duration, quality, usability, marketing spend --- complexity being
+held-out data over 30 repeats, with partial dependence at grid resolution 20. Following DP2, an
+attribution is \emph{unresolved} when both conditions hold. First, the importance interval
+$\hat{\imath} \pm 1.96\,\hat{\sigma}$ covers zero, so the sign is not established. Second,
+partial dependence over the attribute's observed range moves predicted acceptance by at least
+0.05, so the attribute is not merely irrelevant. The second condition is necessary because an
+importance estimate near zero is otherwise ambiguous between an irrelevant attribute and an
+unresolved one, which require opposite responses. The gate covers the five non-categorical
+decision variables (price, duration, quality, usability, marketing spend) complexity being
 categorical and excluded, which is why gating verdicts are reported out of five and not six.
 Where an attribute is unresolved the gate constrains it to its median observed level or above;
 both gated and ungated frontiers are reported, since withholding is defensible only if the cost
 of withholding is visible.
 
-\textbf{Prescription.}\label{sec:eval-prescribe} Six attributes are decisions --- complexity,
-price, duration, quality, usability, marketing spend --- with sentiment exogenous, enumerated on
-a grid of $3 \times 10 \times 8 \times 5 \times 4 \times 4 = 19{,}200$ configurations. Two
+\textbf{Prescription.}\label{sec:eval-prescribe} Six attributes are decisions (complexity, price, duration, quality, usability and marketing
+spend), with sentiment exogenous, enumerated on a grid of $3 \times 10 \times 8 \times 5 \times 4 \times 4 = 19{,}200$ configurations. Two
 feasibility conditions apply: attainable quality is capped by schedule, $\bar{q}(t) = \min(0.35
 + 0.075\,t,\ 0.99)$, since engineering effort takes time; and unit cost rises with quality and
 complexity, $c(q,k) = 300 + 600q + \gamma_k$ with $\gamma_k \in \{0, 80, 180\}$, a
 configuration being admissible only where price covers cost. Predicted profit follows as
 $\hat{\pi} = (p - c)\,\hat{n} - m$ with implied units $\hat{n} = \hat{r}/p$, leaving 12{,}704
-configurations (66.2\%) feasible. We flag an asymmetry deliberately. The cost structure and the schedule cap rest on no published
-distribution, and unlike the unanchored generator attributes they are structural: they shape
-the feasible set itself. Section~\ref{sec:results-sens} reports the frontier's sensitivity to
-the quality-cost slope across a threefold range. Objectives are
+configurations (66.2\%) feasible. We flag an asymmetry deliberately. The cost structure and the
+schedule cap rest on no published distribution, and unlike the unanchored generator attributes
+they are structural: they shape the feasible set itself. Section~\ref{sec:results-sens} reports
+the frontier's sensitivity to the quality-cost slope across a threefold range. Objectives are
 duration (minimised), predicted acceptance and predicted profit (maximised), each normalised
 across the candidate set, with non-dominated configurations identified by pairwise Pareto
 filtering over all three simultaneously. Where one configuration must be selected, a scalarised
-objective $Z = w_1 t_n - w_2 \hat{p} - w_3 \hat{\pi}_n$ is applied with default weights
-$(0.25, 0.25, 0.50)$; sensitivity to that choice is examined across four weightings emphasising
+objective $Z = w_1 t_n - w_2 \hat{p} - w_3 \hat{\pi}_n$ is applied with default weights $(0.25,
+0.25, 0.50)$; sensitivity to that choice is examined across four weightings emphasising
 duration, balance, acceptance and profit.
 
 \subsection{Benchmark design}\label{sec:eval-benchmark}
 
-DP1 requires comparison against alternatives capable of competing. Three strategies are evaluated. \textbf{The artifact} enumerates the gated space, filters for
-non-dominance and selects by minimum $Z$. \textbf{Random search} draws independently and
-uniformly from the same gated region, at a budget matched to the configurations the artifact
-evaluates, replicated across seeds and scored by the same models and selection rule. And a
+DP1 requires comparison against alternatives capable of competing. Three strategies are
+evaluated. \textbf{The artifact} enumerates the gated space, filters for non-dominance and
+selects by minimum $Z$. \textbf{Random search} draws independently and uniformly from the same
+gated region, at a budget matched to the configurations the artifact evaluates, replicated
+across seeds and scored by the same models and selection rule. And a
 \textbf{practitioner heuristic} takes modal complexity with every other attribute at its median
-observed value: design by prevailing convention, needing no model at all. All three operate under the same gate, since
-an ungated sampler exploits precisely the attributions the explanatory stage declined to
-resolve and comparing it against a gated artifact would measure the constraint rather than the
-search. Predicted quantities are compared only with predicted quantities, as comparing
-predicted acceptance against realised success rates would confound search quality with
-estimator calibration. The advantage is decomposed rather than reported as a win rate. Write $Z_h$ and $Z_a$ for the
-objective values the heuristic and the artifact attain, and $Z_r$ for random search's mean. The
-share due to structured search is then $(Z_r - Z_a)/(Z_h - Z_a)$, the remainder to the
-predictive stage. A win rate would not tell a consistent margin from a material one.
+observed value: design by prevailing convention, needing no model at all. All three operate
+under the same gate, since an ungated sampler exploits precisely the attributions the
+explanatory stage declined to resolve and comparing it against a gated artifact would measure
+the constraint rather than the search. Predicted quantities are compared only with predicted
+quantities, as comparing predicted acceptance against realised success rates would confound
+search quality with estimator calibration. The advantage is decomposed rather than reported as
+a win rate. Write $Z_h$ and $Z_a$ for the objective values the heuristic and the artifact
+attain, and $Z_r$ for random search's mean. The share due to structured search is then $(Z_r -
+Z_a)/(Z_h - Z_a)$, the remainder to the predictive stage. A win rate would not tell a
+consistent margin from a material one.
 
 \subsection{Field data for replication}\label{sec:eval-field}
 
@@ -136,13 +141,12 @@ replicate those two stages on observational data.
 
 We use the Web Robots Kickstarter corpus (scrape of 12 October 2026), retaining the 69{,}219
 campaigns whose outcome had resolved to funded or unfunded. Five attributes are treated as
-decision variables because a founder fixes each before any outcome exists: funding goal
-(log USD), campaign duration, preparation time between project creation and launch, blurb
-length, and whether a video was produced. Category, country, and launch month enter as
-controls, and the outcome is whether the campaign reached its goal. Quantities realised during
-or after the campaign are excluded as leakage --- pledged amount, backer count, percent
-funded, and in particular the platform's \texttt{spotlight} flag, which is set only for funded
-projects.
+decision variables because a founder fixes each before any outcome exists: funding goal (log
+USD), campaign duration, preparation time between project creation and launch, blurb length,
+and whether a video was produced. Category, country, and launch month enter as controls, and
+the outcome is whether the campaign reached its goal. Quantities realised during or after the
+campaign are excluded as leakage: pledged amount, backer count, percent funded, and in
+particular the platform's \texttt{spotlight} flag, which is set only for funded projects.
 
 The corpus and attribute set follow an established line: crowdfunding outcomes have been
 modelled for design innovations using factors the campaign itself fixes \cite{song2022} and
@@ -154,25 +158,27 @@ predictive performance.
 This is an analogue of the design decision, not an instance of it, and the mapping is imperfect
 in ways that bear on interpretation. A funding goal is a target rather than a price.
 Preparation time is campaign rather than engineering duration. And video production is a
-presentation choice rather than a design attribute. What it shares with the setting the artifact addresses is the structure that matters here. A
-small set of attributes is committed before any outcome is observed. The outcome is binary and
-it matters. And there is no record of the alternatives the founder declined.
+presentation choice rather than a design attribute. What it shares with the setting the
+artifact addresses is the structure that matters here. A small set of attributes is committed
+before any outcome is observed. The outcome is binary and it matters. And there is no record of
+the alternatives the founder declined.
 
 The analysis plan is inherited unchanged. Model configuration (300 trees, maximum depth 6),
-split ratio, permutation-importance repeat count, both gate thresholds --- the 95\% interval
-and the partial-dependence minimum of 0.05 --- and the 20-seed standard of
+split ratio, permutation-importance repeat count, both gate thresholds (the 95\% interval and
+the partial-dependence minimum of 0.05), and the 20-seed standard of
 Section~\ref{sec:eval-sweep} are all identical to the simulation. Nothing was tuned here, and
 sample sizes extend to $N = 50{,}000$, five times the simulation's range.
 
-Two properties of the corpus bear on what the replication can establish. It is not a random sample. The crawl surfaces discoverable projects, which skews toward funded
-ones, and the success rate of 0.758 is well above the rate across all projects the platform has
-hosted. The replication therefore speaks to how the two stages respond to sample size, not to
-the level of either quantity on the platform. The decision variables, by contrast, are close to independent:
+Two properties of the corpus bear on what the replication can establish. It is not a random
+sample. The crawl surfaces discoverable projects, which skews toward funded ones, and the
+success rate of 0.758 is well above the rate across all projects the platform has hosted. The
+replication therefore speaks to how the two stages respond to sample size, not to the level of
+either quantity on the platform. The decision variables, by contrast, are close to independent:
 the largest pairwise correlation is 0.29 between log goal and campaign duration, then 0.27
 between log goal and video production, with every pair not involving the goal below 0.10. The
-one dependency the simulation imposes deliberately --- price with quality --- is thus the
-analogue of the only non-trivial dependency the field data exhibits.
-Section~\ref{sec:limitations} returns to what the corpus restricts.
+one dependency the simulation imposes deliberately (price with quality) is thus the analogue of
+the only non-trivial dependency the field data exhibits. Section~\ref{sec:limitations} returns
+to what the corpus restricts.
 
 \subsection{Reproducibility}\label{sec:eval-repro}
 
